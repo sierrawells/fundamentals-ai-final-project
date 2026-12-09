@@ -47,7 +47,7 @@ model reads the nine clean outputs.
 | `6_*_border_distance` | distance (km) to the United States and to Guatemala or Belize | [INEGI, Marco Geoestadístico 2020](https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463807469) and [Natural Earth 1:10m admin-0 countries](https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip) |
 | `7_*_boundaries` | simplified municipal polygons, for the maps | [INEGI, Marco Geoestadístico 2020](https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463807469) |
 | `8_clean_seizures` (no import script: the csv in `clean/input/` is already clean) | kg of drugs seized by federal authorities, 2018–2022 (only marijuana is a predictor) | [México Unido Contra la Delincuencia, *Acciones antidrogas*](https://datosabiertosdrogas.mucd.org.mx/descarga) |
-| `9_clean_disappearances` (no import script: the json files in `clean/input/estados/` were scraped by hand with [reqrnpdno](https://github.com/irvingfisica/reqrnpdno), status 7, dates 1900-01-01 to 2024-12-31) | people disappeared up to 2024 and not located (all; men) | RNPDNO (national registry of disappeared and missing persons) |
+| `9_clean_disappearances` (no import script: the json files in `clean/input/estados/` were scraped by hand with [reqrnpdno](https://github.com/irvingfisica/reqrnpdno), status 7, dates 1900-01-01 to 2024-12-31) | people disappeared up to 2024 and not located (all; men) | [RNPDNO (national registry of disappeared and missing persons)](https://versionpublicarnpdno.segob.gob.mx/Dashboard/Index) |
 
 `import/src/0_download_raw.py` downloads every raw file the import scripts
 read; their urls and sha256 hashes are in `import/hand/`.
