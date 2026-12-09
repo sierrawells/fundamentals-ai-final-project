@@ -1,0 +1,17 @@
+# Homicide predictors, read by src/3_clean_homicides.ipynb
+
+# Years of OCCURRENCE kept. Open data starts with deaths registered in 2012;
+# deaths that occurred in 2025 and were registered late (2026) are missing.
+first_year: 2012
+last_year: 2025
+
+# Rates are per this many inhabitants
+rate_per: 100000
+
+# The standard deviations (variability of homicides, as in HRDAG 2017) are
+# computed over the current year and the previous (window - 1) years
+sd_window_years: 3
+
+# Codes for an unknown place of occurrence
+unknown_state: 99
+unknown_municipality: 999

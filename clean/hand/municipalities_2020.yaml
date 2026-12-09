@@ -1,0 +1,15 @@
+# Municipalities created after the 2020 census -> the 2020 municipality
+# they were split from. Read by src/1_clean_fosas.ipynb to add cvegeo_2020,
+# so the grave panel can be matched to 2020 predictors.
+# Sources: state congress decrees creating each municipality (checked
+# 2026-12-03); Juan Jose Rios should be confirmed against Sinaloa's decree.
+new_municipalities:
+  "02007": "02002"  # San Felipe <- Mexicali
+  "04013": "04001"  # Dzitbalche <- Calkini
+  "12082": "12053"  # Las Vigas <- San Marcos
+  "12083": "12012"  # Nuu Savi <- Ayutla de los Libres
+  "12084": "12041"  # Santa Cruz del Rincon <- Malinaltepec
+  "12085": "12023"  # San Nicolas <- Cuajinicuilapa
+  "24059": "24028"  # Villa de Pozos <- San Luis Potosi
+  "25019": "25006"  # Eldorado <- Culiacan
+  "25020": "25011"  # Juan Jose Rios <- Guasave (mainly; some reports also name Ahome)

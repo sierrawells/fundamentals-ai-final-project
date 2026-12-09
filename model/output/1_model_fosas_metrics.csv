@@ -1,0 +1,7 @@
+test_set,method,n_test,n_test_with_finding,geographic_roc_auc
+own test set,random,1991.0,99.0,0.8152189905077901
+own test set,agent_no_tools,1991.0,110.0,0.7336149034290671
+own test set,agent_with_tools,1991.0,100.0,0.8248417880462079
+shared test set,random,1578.0,90.0,0.814276158287565
+shared test set,agent_no_tools,1578.0,90.0,0.7452893958597381
+shared test set,agent_with_tools,1578.0,90.0,0.8094528939585974

@@ -1,0 +1,10 @@
+# Definition of the municipality-year "fosa" variable, read by
+# src/1_clean_fosas.ipynb
+
+# fosa = 1 when any source reports at least this many graves in the
+# municipality that year, else 0
+min_graves: 1
+
+# Years kept in the panel
+first_year: 2006
+last_year: 2025

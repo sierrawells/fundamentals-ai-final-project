@@ -1,0 +1,20 @@
+# Secrets (never pushed)
+.env
+.env.local
+
+# Python (generated)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor clutter
+.DS_Store
+
+# Raw downloads and large course files
+*.zip
+*.pptx
+
+# Local Claude Code settings (not part of the project)
+.claude/

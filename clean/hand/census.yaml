@@ -1,0 +1,7 @@
+# Census 2020 (ITER) variables used as predictors, read by
+# src/2_clean_census.ipynb
+# ITER mnemonic -> our column name. To add a predictor, add a line here
+# (mnemonics are listed in the ITER data dictionary, inside the zip).
+variables:
+  POBTOT: population
+  GRAPROES: avg_schooling_years

@@ -1,0 +1,27 @@
+# Marco Geoestadistico, Censo de Poblacion y Vivienda 2020 (integrated
+# national version), INEGI. Read by src/4_import_urban_area.ipynb
+# Product page: https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463807469
+url: https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/mg_2020_integrado.zip
+zip_file: mg_2020_integrado.zip
+downloaded: 2026-12-04
+sha256: 98ccee5e796da1e00a3c6fa3d7d821d16b8cc407a16d782f9ce0d072b9dfcac7
+
+# Layers inside the zip
+municipalities_layer: conjunto_de_datos/00mun.shp   # 2,469 municipal areas
+localities_layer: conjunto_de_datos/00l.shp         # urban and rural block-structured localities
+
+# Areas are measured in an equal-area projection: Albers with the same
+# standard parallels and origin as INEGI's Lambert conformal projection
+# (which preserves shapes, not areas)
+equal_area_crs: "+proj=aea +lat_1=17.5 +lat_2=29.5 +lat_0=12 +lon_0=-102 +x_0=2500000 +y_0=0 +ellps=GRS80 +units=m +no_defs"
+
+# Queen contiguity (src/5_import_neighbors.ipynb): two municipalities are
+# neighbors if their polygons touch, even at a single point. INEGI's borders
+# can differ by up to 1 m, so polygons are compared with this tolerance.
+contiguity_tolerance_m: 10
+
+# Municipal boundaries for maps (src/7_import_boundaries.ipynb): the
+# polygons are simplified so the file is small (~4 MB instead of ~60 MB).
+# Shared borders are simplified together, so neighbors still meet with no
+# gaps or overlaps. Tolerance in meters; for maps only, never for measuring.
+boundaries_simplify_tolerance_m: 1000

@@ -1,0 +1,16 @@
+# Natural Earth 1:10m admin-0 countries (public domain), used for distances
+# to Mexico's international borders. Read by src/6_import_border_distance.ipynb
+url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip
+zip_file: ne_10m_admin_0_countries.zip
+layer: ne_10m_admin_0_countries.shp
+downloaded: 2026-12-04
+sha256: ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6
+
+# Countries on each border (Natural Earth ADM0_A3 codes)
+us_border: [USA]
+south_border: [GTM, BLZ]
+
+# Only the part of each country near Mexico is kept before measuring
+# (longitude/latitude box), so distant territories (e.g. Alaska, Hawaii)
+# do not matter: [west, south, east, north]
+clip_box: [-125, 10, -80, 40]

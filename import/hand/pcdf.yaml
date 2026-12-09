@@ -1,0 +1,19 @@
+# Plataforma Ciudadana de Fosas (Article 19, Data Civica, PDH Ibero)
+# Database download, read by src/1_import_fosas.ipynb
+url: https://plataformaciudadanadefosas.org/assets/bases_pcdf-2025.zip
+zip_file: bases_pcdf-2025.zip
+downloaded: 2026-12-03
+sha256: 8027c9f7969d8ca5a412936aac3a7859c1b6e7bbe27cc497e2e1bfff808e72c9
+
+# One csv per source inside the zip: source name -> file name
+sources:
+  press: hallazgos_prensa__upd-2025.csv
+  state_prosecutor: hallazgos_statefis__upd-2025.csv
+  federal_prosecutor: hallazgos_fgr__upd-2025.csv
+
+# Column holding the number of graves in each source. The press file has a
+# low and a high estimate instead of a single total; we use the high one.
+graves_column:
+  press: fosas_alto
+  state_prosecutor: total_fosas
+  federal_prosecutor: total_fosas

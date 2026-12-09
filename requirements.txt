@@ -1,0 +1,12 @@
+# Python 3.12+ (tested with 3.14). Install with: pip install -r requirements.txt
+geopandas>=1.0
+google-genai>=3.7
+jupyter
+matplotlib>=3.9
+numpy>=2.0
+pandas>=2.2
+pyogrio>=0.10
+python-dotenv>=1.0
+pyyaml>=6.0
+scikit-learn>=1.5
+shapely>=2.1

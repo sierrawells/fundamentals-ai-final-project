@@ -1,0 +1,64 @@
+# Disappeared and not located persons (RNPDNO status 7), scraped by SW on
+# 2026-12-03 with reqrnpdno (extraer_por_estados), disappearance dates
+# 1900-01-01 to 2024-12-31. Read by src/5_clean_disappearances.ipynb
+folder: estados
+
+# Files that are not one state: 0 = national total by state; 33 = state
+# unknown (its municipalities belong to many states)
+skip_files: ["0", "33"]
+
+# Sex categories in the "espacial" section
+men: Hombres
+all_sexes: [Hombres, Mujeres, Indeterminado]
+
+# Names meaning the municipality is unknown
+unknown_names: [SIN MUNICIPIO DE REFERENCIA, SE DESCONOCE]
+
+# Abbreviations expanded before matching (names are first made upper case,
+# without accents or punctuation)
+abbreviations:
+  DR: DOCTOR
+  GRAL: GENERAL
+
+# RNPDNO names that differ from INEGI's: state id -> name (upper case, no
+# accents) -> INEGI cvegeo. Checked by hand on 2026-12-03.
+name_fixes:
+  5:
+    CUATROCIENEGAS: "05007"           # Cuatro Cienegas
+  8:
+    TEMOSACHI: "08063"                # Temosachic
+    BATOPILAS: "08008"                # Batopilas de Manuel Gomez Morin
+  9:
+    MAGDALENA CONTRERAS: "09008"      # La Magdalena Contreras
+  11:
+    DOLORES HIDALGO: "11014"          # Dolores Hidalgo Cuna de la Independencia Nacional
+    SILAO: "11037"                    # Silao de la Victoria
+  12:
+    JOSE AZUETA: "12038"              # Zihuatanejo de Azueta
+  14:
+    TLAQUEPAQUE: "14098"              # San Pedro Tlaquepaque
+  15:
+    ACAMBAY: "15001"                  # Acambay de Ruiz Castaneda
+  17:
+    ZACATEPEC DE HIDALGO: "17031"     # Zacatepec
+    JONACATEPEC: "17013"              # Jonacatepec de Leandro Valle
+    TLALTIZAPAN: "17024"              # Tlaltizapan de Zapata
+  19:
+    CARMEN: "19010"                   # El Carmen
+  20:
+    VILLA DE TUTUTEPEC DE MELCHOR OCAMPO: "20334"  # Villa de Tututepec
+    SAN PEDRO MIXTEPEC MIAHUATLAN: "20319"         # San Pedro Mixtepec, district 26 (Miahuatlan)
+    SAN PEDRO MIXTEPEC JUQUILA: "20318"            # San Pedro Mixtepec, district 22 (Juquila)
+    SAN JUAN MIXTEPEC JUXTLAHUACA: "20208"         # San Juan Mixtepec, district 08 (Juxtlahuaca)
+    SAN PEDRO TOTOLAPA: "20333"                    # San Pedro Totolapam
+    HUAJUAPAN DE LEON: "20039"                     # Heroica Ciudad de Huajuapan de Leon
+  25:
+    EL DORADO: "25019"                # Eldorado (created after 2020; mapped to Culiacan)
+  29:
+    YAUHQUEMECAN: "29043"             # Yauhquemehcan
+  30:
+    MEDELLIN: "30105"                 # Medellin de Bravo
+    TUXPAM: "30189"                   # Tuxpan
+    HUILOAPAN: "30074"                # Huiloapan de Cuauhtemoc
+    CAZONES: "30033"                  # Cazones de Herrera
+    TEMAPACHE: "30160"                # Alamo Temapache

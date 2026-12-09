@@ -1,0 +1,19 @@
+# Drug seizures from Mexico Unido Contra la Delincuencia (MUCD), "Acciones
+# antidrogas" database (June 2023), built from transparency requests to
+# SEDENA, SEMAR, Policia Federal (PF) and Guardia Nacional (GN).
+# Read by src/4_clean_seizures.ipynb
+file: antidrog_1990-2022_062023.csv
+encoding: latin-1
+
+# Seizures are added up over these years (one total per municipality).
+# The data ends in mid-2022, so 2022 is a partial year.
+first_year: 2018
+last_year: 2022
+
+# Kilograms seized ("asegurados") of each drug: output column -> the MUCD
+# columns for each authority, which are summed. Incinerated amounts (Inc*)
+# are left out: they are destruction of drugs already seized.
+drugs:
+  total_cocaine_kg: [pf_4, gn_4, AseCoc_SEDENA, AseCoc_SEMAR]
+  total_heroin_kg: [pf_6, gn_6, AseHer_SEDENA, AseHer_SEMAR]
+  total_marijuana_kg: [pf_8, gn_8, AseMar_SEDENA, AseMar_SEMAR]

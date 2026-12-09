@@ -1,0 +1,2134 @@
+{
+  "request_hash": "4edebf7ce9652a50094f14e110a4e82cc17f8fec6e5548b19ab4a3ab6c2593d9",
+  "called_at": "2026-12-08T23:13:16+00:00",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "MEDIUM",
+  "last_request_input_tokens": 22168,
+  "last_request_thinking_tokens": 19,
+  "calls": [
+    {
+      "name": "cluster_municipalities",
+      "arguments": {
+        "n_clusters": 6
+      },
+      "result": {
+        "clustering_id": "C1",
+        "clusters": [
+          {
+            "cluster": 0,
+            "n_municipalities": 502,
+            "n_positives": 12,
+            "share_positives": 0.024,
+            "n_pool": 490,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 14184.0,
+              "avg_schooling_years": 7.1,
+              "homicides": 2.0,
+              "homicide_rate": 18.4,
+              "homicides_sd": 1.15,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 1.0,
+              "disappeared_men": 1.0,
+              "urban_area_pct": 1.1,
+              "dist_us_border_km": 893.73,
+              "dist_south_border_km": 616.65,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.14,
+              "homicide_rate_neighbors": 14.44,
+              "disappeared_total_neighbors": 4.88,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 1.83
+            }
+          },
+          {
+            "cluster": 1,
+            "n_municipalities": 171,
+            "n_positives": 95,
+            "share_positives": 0.556,
+            "n_pool": 76,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 215357.0,
+              "avg_schooling_years": 10.04,
+              "homicides": 61.0,
+              "homicide_rate": 25.08,
+              "homicides_sd": 15.14,
+              "total_marijuana_kg": 193.27,
+              "disappeared_total": 219.0,
+              "disappeared_men": 176.0,
+              "urban_area_pct": 5.3,
+              "dist_us_border_km": 665.24,
+              "dist_south_border_km": 1119.72,
+              "fosa_previous_year_neighbors": 0.29,
+              "fosa_ever_neighbors": 0.78,
+              "homicide_rate_neighbors": 27.22,
+              "disappeared_total_neighbors": 102.75,
+              "total_marijuana_kg_neighbors": 136.24,
+              "homicides_sd_neighbors": 8.84
+            }
+          },
+          {
+            "cluster": 2,
+            "n_municipalities": 289,
+            "n_positives": 65,
+            "share_positives": 0.225,
+            "n_pool": 224,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 21692.0,
+              "avg_schooling_years": 7.95,
+              "homicides": 6.0,
+              "homicide_rate": 24.23,
+              "homicides_sd": 3.06,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 23.0,
+              "disappeared_men": 20.0,
+              "urban_area_pct": 0.69,
+              "dist_us_border_km": 564.0,
+              "dist_south_border_km": 1195.45,
+              "fosa_previous_year_neighbors": 0.33,
+              "fosa_ever_neighbors": 0.75,
+              "homicide_rate_neighbors": 34.26,
+              "disappeared_total_neighbors": 102.0,
+              "total_marijuana_kg_neighbors": 119.82,
+              "homicides_sd_neighbors": 8.95
+            }
+          },
+          {
+            "cluster": 3,
+            "n_municipalities": 732,
+            "n_positives": 1,
+            "share_positives": 0.001,
+            "n_pool": 731,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 3385.5,
+              "avg_schooling_years": 7.03,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 0.0,
+              "disappeared_men": 0.0,
+              "urban_area_pct": 1.55,
+              "dist_us_border_km": 884.48,
+              "dist_south_border_km": 579.24,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.0,
+              "homicide_rate_neighbors": 5.36,
+              "disappeared_total_neighbors": 0.85,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 0.68
+            }
+          },
+          {
+            "cluster": 4,
+            "n_municipalities": 354,
+            "n_positives": 48,
+            "share_positives": 0.136,
+            "n_pool": 306,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 51335.0,
+              "avg_schooling_years": 9.14,
+              "homicides": 9.0,
+              "homicide_rate": 16.23,
+              "homicides_sd": 3.61,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 25.5,
+              "disappeared_men": 18.0,
+              "urban_area_pct": 6.28,
+              "dist_us_border_km": 743.04,
+              "dist_south_border_km": 798.1,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.4,
+              "homicide_rate_neighbors": 15.58,
+              "disappeared_total_neighbors": 28.75,
+              "total_marijuana_kg_neighbors": 3.29,
+              "homicides_sd_neighbors": 3.47
+            }
+          },
+          {
+            "cluster": 5,
+            "n_municipalities": 421,
+            "n_positives": 18,
+            "share_positives": 0.043,
+            "n_pool": 403,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 12408.0,
+              "avg_schooling_years": 7.75,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 1.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 6.0,
+              "disappeared_men": 5.0,
+              "urban_area_pct": 0.47,
+              "dist_us_border_km": 668.43,
+              "dist_south_border_km": 1212.69,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.43,
+              "homicide_rate_neighbors": 10.99,
+              "disappeared_total_neighbors": 30.6,
+              "total_marijuana_kg_neighbors": 29.68,
+              "homicides_sd_neighbors": 2.32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cluster_municipalities",
+      "arguments": {
+        "n_clusters": 10
+      },
+      "result": {
+        "clustering_id": "C2",
+        "clusters": [
+          {
+            "cluster": 0,
+            "n_municipalities": 410,
+            "n_positives": 6,
+            "share_positives": 0.015,
+            "n_pool": 404,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 12008.5,
+              "avg_schooling_years": 6.96,
+              "homicides": 2.0,
+              "homicide_rate": 19.55,
+              "homicides_sd": 1.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 1.0,
+              "disappeared_men": 1.0,
+              "urban_area_pct": 0.98,
+              "dist_us_border_km": 852.53,
+              "dist_south_border_km": 652.37,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.12,
+              "homicide_rate_neighbors": 14.02,
+              "disappeared_total_neighbors": 3.65,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 1.62
+            }
+          },
+          {
+            "cluster": 1,
+            "n_municipalities": 217,
+            "n_positives": 46,
+            "share_positives": 0.212,
+            "n_pool": 171,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 25250.0,
+              "avg_schooling_years": 7.96,
+              "homicides": 6.0,
+              "homicide_rate": 25.53,
+              "homicides_sd": 3.79,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 23.0,
+              "disappeared_men": 20.0,
+              "urban_area_pct": 0.93,
+              "dist_us_border_km": 666.27,
+              "dist_south_border_km": 1147.0,
+              "fosa_previous_year_neighbors": 0.33,
+              "fosa_ever_neighbors": 0.71,
+              "homicide_rate_neighbors": 31.76,
+              "disappeared_total_neighbors": 107.29,
+              "total_marijuana_kg_neighbors": 131.16,
+              "homicides_sd_neighbors": 10.41
+            }
+          },
+          {
+            "cluster": 2,
+            "n_municipalities": 340,
+            "n_positives": 37,
+            "share_positives": 0.109,
+            "n_pool": 303,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 39775.0,
+              "avg_schooling_years": 8.5,
+              "homicides": 6.0,
+              "homicide_rate": 14.29,
+              "homicides_sd": 2.89,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 22.5,
+              "disappeared_men": 17.0,
+              "urban_area_pct": 2.44,
+              "dist_us_border_km": 747.5,
+              "dist_south_border_km": 821.13,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.4,
+              "homicide_rate_neighbors": 14.86,
+              "disappeared_total_neighbors": 27.07,
+              "total_marijuana_kg_neighbors": 1.3,
+              "homicides_sd_neighbors": 3.08
+            }
+          },
+          {
+            "cluster": 3,
+            "n_municipalities": 135,
+            "n_positives": 50,
+            "share_positives": 0.37,
+            "n_pool": 85,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 51536.0,
+              "avg_schooling_years": 8.48,
+              "homicides": 9.0,
+              "homicide_rate": 19.41,
+              "homicides_sd": 4.16,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 45.0,
+              "disappeared_men": 38.0,
+              "urban_area_pct": 1.35,
+              "dist_us_border_km": 673.73,
+              "dist_south_border_km": 1116.37,
+              "fosa_previous_year_neighbors": 0.25,
+              "fosa_ever_neighbors": 0.75,
+              "homicide_rate_neighbors": 27.22,
+              "disappeared_total_neighbors": 80.25,
+              "total_marijuana_kg_neighbors": 41.37,
+              "homicides_sd_neighbors": 6.87
+            }
+          },
+          {
+            "cluster": 4,
+            "n_municipalities": 34,
+            "n_positives": 22,
+            "share_positives": 0.647,
+            "n_pool": 12,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 61372.0,
+              "avg_schooling_years": 9.3,
+              "homicides": 12.5,
+              "homicide_rate": 31.61,
+              "homicides_sd": 6.6,
+              "total_marijuana_kg": 310.09,
+              "disappeared_total": 184.5,
+              "disappeared_men": 156.5,
+              "urban_area_pct": 0.89,
+              "dist_us_border_km": 0.0,
+              "dist_south_border_km": 2112.57,
+              "fosa_previous_year_neighbors": 0.45,
+              "fosa_ever_neighbors": 1.0,
+              "homicide_rate_neighbors": 64.22,
+              "disappeared_total_neighbors": 179.83,
+              "total_marijuana_kg_neighbors": 1100.02,
+              "homicides_sd_neighbors": 9.36
+            }
+          },
+          {
+            "cluster": 5,
+            "n_municipalities": 61,
+            "n_positives": 3,
+            "share_positives": 0.049,
+            "n_pool": 58,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 36785.0,
+              "avg_schooling_years": 7.25,
+              "homicides": 5.0,
+              "homicide_rate": 12.66,
+              "homicides_sd": 2.65,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 8.0,
+              "disappeared_men": 6.0,
+              "urban_area_pct": 0.67,
+              "dist_us_border_km": 1198.72,
+              "dist_south_border_km": 15.13,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.14,
+              "homicide_rate_neighbors": 19.05,
+              "disappeared_total_neighbors": 15.0,
+              "total_marijuana_kg_neighbors": 0.11,
+              "homicides_sd_neighbors": 4.06
+            }
+          },
+          {
+            "cluster": 6,
+            "n_municipalities": 300,
+            "n_positives": 11,
+            "share_positives": 0.037,
+            "n_pool": 289,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 8852.5,
+              "avg_schooling_years": 7.7,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.58,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 4.0,
+              "disappeared_men": 4.0,
+              "urban_area_pct": 0.29,
+              "dist_us_border_km": 565.4,
+              "dist_south_border_km": 1292.77,
+              "fosa_previous_year_neighbors": 0.12,
+              "fosa_ever_neighbors": 0.5,
+              "homicide_rate_neighbors": 12.55,
+              "disappeared_total_neighbors": 33.93,
+              "total_marijuana_kg_neighbors": 94.45,
+              "homicides_sd_neighbors": 2.32
+            }
+          },
+          {
+            "cluster": 7,
+            "n_municipalities": 674,
+            "n_positives": 1,
+            "share_positives": 0.001,
+            "n_pool": 673,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 3206.5,
+              "avg_schooling_years": 6.92,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 0.0,
+              "disappeared_men": 0.0,
+              "urban_area_pct": 1.32,
+              "dist_us_border_km": 888.12,
+              "dist_south_border_km": 571.51,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.0,
+              "homicide_rate_neighbors": 5.29,
+              "disappeared_total_neighbors": 0.8,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 0.63
+            }
+          },
+          {
+            "cluster": 8,
+            "n_municipalities": 172,
+            "n_positives": 8,
+            "share_positives": 0.047,
+            "n_pool": 164,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 13264.0,
+              "avg_schooling_years": 9.6,
+              "homicides": 1.0,
+              "homicide_rate": 4.05,
+              "homicides_sd": 1.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 2.0,
+              "disappeared_men": 1.0,
+              "urban_area_pct": 18.74,
+              "dist_us_border_km": 745.75,
+              "dist_south_border_km": 734.91,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.2,
+              "homicide_rate_neighbors": 11.17,
+              "disappeared_total_neighbors": 5.67,
+              "total_marijuana_kg_neighbors": 0.01,
+              "homicides_sd_neighbors": 1.9
+            }
+          },
+          {
+            "cluster": 9,
+            "n_municipalities": 126,
+            "n_positives": 55,
+            "share_positives": 0.437,
+            "n_pool": 71,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 392022.0,
+              "avg_schooling_years": 10.7,
+              "homicides": 85.5,
+              "homicide_rate": 21.28,
+              "homicides_sd": 14.74,
+              "total_marijuana_kg": 177.18,
+              "disappeared_total": 263.5,
+              "disappeared_men": 195.5,
+              "urban_area_pct": 24.58,
+              "dist_us_border_km": 720.69,
+              "dist_south_border_km": 863.03,
+              "fosa_previous_year_neighbors": 0.21,
+              "fosa_ever_neighbors": 0.71,
+              "homicide_rate_neighbors": 20.8,
+              "disappeared_total_neighbors": 105.38,
+              "total_marijuana_kg_neighbors": 73.0,
+              "homicides_sd_neighbors": 9.48
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "optimize_negatives",
+      "arguments": {
+        "clustering_id": "C2",
+        "diversity_weight": 0.1
+      },
+      "result": {
+        "selection_id": "S1",
+        "safety": 0.974,
+        "diversity": 0.715,
+        "J": 0.948,
+        "n_clusters_used": 7,
+        "taken": [
+          {
+            "cluster": 0,
+            "n_taken": 58,
+            "share_positives": 0.015
+          },
+          {
+            "cluster": 1,
+            "n_taken": 1,
+            "share_positives": 0.212
+          },
+          {
+            "cluster": 2,
+            "n_taken": 8,
+            "share_positives": 0.109
+          },
+          {
+            "cluster": 5,
+            "n_taken": 28,
+            "share_positives": 0.049
+          },
+          {
+            "cluster": 6,
+            "n_taken": 37,
+            "share_positives": 0.037
+          },
+          {
+            "cluster": 7,
+            "n_taken": 77,
+            "share_positives": 0.001
+          },
+          {
+            "cluster": 8,
+            "n_taken": 30,
+            "share_positives": 0.047
+          }
+        ],
+        "medians": {
+          "fosa_previous_year": {
+            "positives": 0.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever": {
+            "positives": 1.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "population": {
+            "positives": 68781.0,
+            "pool": 11680.0,
+            "selection": 9578.0
+          },
+          "avg_schooling_years": {
+            "positives": 9.22,
+            "pool": 7.57,
+            "selection": 7.53
+          },
+          "homicides": {
+            "positives": 14.0,
+            "pool": 1.0,
+            "selection": 1.0
+          },
+          "homicide_rate": {
+            "positives": 20.99,
+            "pool": 5.46,
+            "selection": 1.56
+          },
+          "homicides_sd": {
+            "positives": 5.86,
+            "pool": 1.0,
+            "selection": 0.58
+          },
+          "total_marijuana_kg": {
+            "positives": 0.55,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "disappeared_total": {
+            "positives": 63.0,
+            "pool": 3.0,
+            "selection": 1.0
+          },
+          "disappeared_men": {
+            "positives": 51.0,
+            "pool": 2.0,
+            "selection": 1.0
+          },
+          "urban_area_pct": {
+            "positives": 2.13,
+            "pool": 1.31,
+            "selection": 1.25
+          },
+          "dist_us_border_km": {
+            "positives": 643.46,
+            "pool": 786.72,
+            "selection": 820.73
+          },
+          "dist_south_border_km": {
+            "positives": 1096.85,
+            "pool": 717.28,
+            "selection": 626.86
+          },
+          "fosa_previous_year_neighbors": {
+            "positives": 0.22,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever_neighbors": {
+            "positives": 0.67,
+            "pool": 0.22,
+            "selection": 0.17
+          },
+          "homicide_rate_neighbors": {
+            "positives": 25.18,
+            "pool": 12.25,
+            "selection": 10.22
+          },
+          "disappeared_total_neighbors": {
+            "positives": 63.38,
+            "pool": 9.62,
+            "selection": 5.56
+          },
+          "total_marijuana_kg_neighbors": {
+            "positives": 55.98,
+            "pool": 0.1,
+            "selection": 0.0
+          },
+          "homicides_sd_neighbors": {
+            "positives": 5.87,
+            "pool": 1.87,
+            "selection": 1.66
+          }
+        }
+      }
+    },
+    {
+      "name": "optimize_negatives",
+      "arguments": {
+        "clustering_id": "C2",
+        "diversity_weight": 0.2
+      },
+      "result": {
+        "selection_id": "S2",
+        "safety": 0.956,
+        "diversity": 0.821,
+        "J": 0.929,
+        "n_clusters_used": 9,
+        "taken": [
+          {
+            "cluster": 0,
+            "n_taken": 47,
+            "share_positives": 0.015
+          },
+          {
+            "cluster": 1,
+            "n_taken": 8,
+            "share_positives": 0.212
+          },
+          {
+            "cluster": 2,
+            "n_taken": 20,
+            "share_positives": 0.109
+          },
+          {
+            "cluster": 3,
+            "n_taken": 2,
+            "share_positives": 0.37
+          },
+          {
+            "cluster": 5,
+            "n_taken": 34,
+            "share_positives": 0.049
+          },
+          {
+            "cluster": 6,
+            "n_taken": 38,
+            "share_positives": 0.037
+          },
+          {
+            "cluster": 7,
+            "n_taken": 54,
+            "share_positives": 0.001
+          },
+          {
+            "cluster": 8,
+            "n_taken": 35,
+            "share_positives": 0.047
+          },
+          {
+            "cluster": 9,
+            "n_taken": 1,
+            "share_positives": 0.437
+          }
+        ],
+        "medians": {
+          "fosa_previous_year": {
+            "positives": 0.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever": {
+            "positives": 1.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "population": {
+            "positives": 68781.0,
+            "pool": 11680.0,
+            "selection": 13719.0
+          },
+          "avg_schooling_years": {
+            "positives": 9.22,
+            "pool": 7.57,
+            "selection": 7.57
+          },
+          "homicides": {
+            "positives": 14.0,
+            "pool": 1.0,
+            "selection": 1.0
+          },
+          "homicide_rate": {
+            "positives": 20.99,
+            "pool": 5.46,
+            "selection": 4.6
+          },
+          "homicides_sd": {
+            "positives": 5.86,
+            "pool": 1.0,
+            "selection": 1.0
+          },
+          "total_marijuana_kg": {
+            "positives": 0.55,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "disappeared_total": {
+            "positives": 63.0,
+            "pool": 3.0,
+            "selection": 3.0
+          },
+          "disappeared_men": {
+            "positives": 51.0,
+            "pool": 2.0,
+            "selection": 2.0
+          },
+          "urban_area_pct": {
+            "positives": 2.13,
+            "pool": 1.31,
+            "selection": 0.99
+          },
+          "dist_us_border_km": {
+            "positives": 643.46,
+            "pool": 786.72,
+            "selection": 804.18
+          },
+          "dist_south_border_km": {
+            "positives": 1096.85,
+            "pool": 717.28,
+            "selection": 692.62
+          },
+          "fosa_previous_year_neighbors": {
+            "positives": 0.22,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever_neighbors": {
+            "positives": 0.67,
+            "pool": 0.22,
+            "selection": 0.2
+          },
+          "homicide_rate_neighbors": {
+            "positives": 25.18,
+            "pool": 12.25,
+            "selection": 11.11
+          },
+          "disappeared_total_neighbors": {
+            "positives": 63.38,
+            "pool": 9.62,
+            "selection": 10.14
+          },
+          "total_marijuana_kg_neighbors": {
+            "positives": 55.98,
+            "pool": 0.1,
+            "selection": 0.06
+          },
+          "homicides_sd_neighbors": {
+            "positives": 5.87,
+            "pool": 1.87,
+            "selection": 1.97
+          }
+        }
+      }
+    },
+    {
+      "name": "cluster_municipalities",
+      "arguments": {
+        "n_clusters": 8
+      },
+      "result": {
+        "clustering_id": "C3",
+        "clusters": [
+          {
+            "cluster": 0,
+            "n_municipalities": 34,
+            "n_positives": 22,
+            "share_positives": 0.647,
+            "n_pool": 12,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 61372.0,
+              "avg_schooling_years": 9.3,
+              "homicides": 12.5,
+              "homicide_rate": 31.61,
+              "homicides_sd": 6.6,
+              "total_marijuana_kg": 310.09,
+              "disappeared_total": 184.5,
+              "disappeared_men": 156.5,
+              "urban_area_pct": 0.89,
+              "dist_us_border_km": 0.0,
+              "dist_south_border_km": 2112.57,
+              "fosa_previous_year_neighbors": 0.45,
+              "fosa_ever_neighbors": 1.0,
+              "homicide_rate_neighbors": 64.22,
+              "disappeared_total_neighbors": 179.83,
+              "total_marijuana_kg_neighbors": 1100.02,
+              "homicides_sd_neighbors": 9.36
+            }
+          },
+          {
+            "cluster": 1,
+            "n_municipalities": 723,
+            "n_positives": 1,
+            "share_positives": 0.001,
+            "n_pool": 722,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 3361.0,
+              "avg_schooling_years": 7.02,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 0.0,
+              "disappeared_men": 0.0,
+              "urban_area_pct": 1.55,
+              "dist_us_border_km": 884.95,
+              "dist_south_border_km": 576.57,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.0,
+              "homicide_rate_neighbors": 5.36,
+              "disappeared_total_neighbors": 0.83,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 0.67
+            }
+          },
+          {
+            "cluster": 2,
+            "n_municipalities": 364,
+            "n_positives": 39,
+            "share_positives": 0.107,
+            "n_pool": 325,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 36332.0,
+              "avg_schooling_years": 9.0,
+              "homicides": 5.0,
+              "homicide_rate": 14.38,
+              "homicides_sd": 2.52,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 14.0,
+              "disappeared_men": 10.5,
+              "urban_area_pct": 5.98,
+              "dist_us_border_km": 745.28,
+              "dist_south_border_km": 769.7,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.33,
+              "homicide_rate_neighbors": 14.21,
+              "disappeared_total_neighbors": 21.28,
+              "total_marijuana_kg_neighbors": 0.73,
+              "homicides_sd_neighbors": 2.87
+            }
+          },
+          {
+            "cluster": 3,
+            "n_municipalities": 375,
+            "n_positives": 15,
+            "share_positives": 0.04,
+            "n_pool": 360,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 10038.0,
+              "avg_schooling_years": 7.72,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.58,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 5.0,
+              "disappeared_men": 4.0,
+              "urban_area_pct": 0.36,
+              "dist_us_border_km": 645.86,
+              "dist_south_border_km": 1252.73,
+              "fosa_previous_year_neighbors": 0.11,
+              "fosa_ever_neighbors": 0.5,
+              "homicide_rate_neighbors": 11.81,
+              "disappeared_total_neighbors": 31.0,
+              "total_marijuana_kg_neighbors": 47.78,
+              "homicides_sd_neighbors": 2.26
+            }
+          },
+          {
+            "cluster": 4,
+            "n_municipalities": 138,
+            "n_positives": 51,
+            "share_positives": 0.37,
+            "n_pool": 87,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 52224.0,
+              "avg_schooling_years": 8.46,
+              "homicides": 9.0,
+              "homicide_rate": 19.19,
+              "homicides_sd": 4.04,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 44.5,
+              "disappeared_men": 37.5,
+              "urban_area_pct": 1.34,
+              "dist_us_border_km": 682.55,
+              "dist_south_border_km": 1108.12,
+              "fosa_previous_year_neighbors": 0.25,
+              "fosa_ever_neighbors": 0.75,
+              "homicide_rate_neighbors": 26.97,
+              "disappeared_total_neighbors": 76.17,
+              "total_marijuana_kg_neighbors": 39.31,
+              "homicides_sd_neighbors": 6.7
+            }
+          },
+          {
+            "cluster": 5,
+            "n_municipalities": 247,
+            "n_positives": 46,
+            "share_positives": 0.186,
+            "n_pool": 201,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 25757.0,
+              "avg_schooling_years": 7.97,
+              "homicides": 6.0,
+              "homicide_rate": 24.23,
+              "homicides_sd": 3.51,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 24.0,
+              "disappeared_men": 21.0,
+              "urban_area_pct": 0.86,
+              "dist_us_border_km": 663.89,
+              "dist_south_border_km": 1148.74,
+              "fosa_previous_year_neighbors": 0.29,
+              "fosa_ever_neighbors": 0.67,
+              "homicide_rate_neighbors": 29.55,
+              "disappeared_total_neighbors": 95.8,
+              "total_marijuana_kg_neighbors": 113.22,
+              "homicides_sd_neighbors": 8.9
+            }
+          },
+          {
+            "cluster": 6,
+            "n_municipalities": 132,
+            "n_positives": 57,
+            "share_positives": 0.432,
+            "n_pool": 75,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 364768.0,
+              "avg_schooling_years": 10.66,
+              "homicides": 83.0,
+              "homicide_rate": 21.28,
+              "homicides_sd": 14.74,
+              "total_marijuana_kg": 190.58,
+              "disappeared_total": 243.0,
+              "disappeared_men": 191.0,
+              "urban_area_pct": 21.31,
+              "dist_us_border_km": 721.47,
+              "dist_south_border_km": 862.04,
+              "fosa_previous_year_neighbors": 0.2,
+              "fosa_ever_neighbors": 0.68,
+              "homicide_rate_neighbors": 20.56,
+              "disappeared_total_neighbors": 99.74,
+              "total_marijuana_kg_neighbors": 70.71,
+              "homicides_sd_neighbors": 8.86
+            }
+          },
+          {
+            "cluster": 7,
+            "n_municipalities": 456,
+            "n_positives": 8,
+            "share_positives": 0.018,
+            "n_pool": 448,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 13729.0,
+              "avg_schooling_years": 6.87,
+              "homicides": 2.0,
+              "homicide_rate": 19.04,
+              "homicides_sd": 1.15,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 1.0,
+              "disappeared_men": 1.0,
+              "urban_area_pct": 0.94,
+              "dist_us_border_km": 922.39,
+              "dist_south_border_km": 610.79,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.14,
+              "homicide_rate_neighbors": 14.66,
+              "disappeared_total_neighbors": 4.47,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 1.85
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cluster_municipalities",
+      "arguments": {
+        "n_clusters": 15
+      },
+      "result": {
+        "clustering_id": "C4",
+        "clusters": [
+          {
+            "cluster": 0,
+            "n_municipalities": 416,
+            "n_positives": 2,
+            "share_positives": 0.005,
+            "n_pool": 414,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 4025.5,
+              "avg_schooling_years": 6.64,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 0.0,
+              "disappeared_men": 0.0,
+              "urban_area_pct": 1.15,
+              "dist_us_border_km": 880.45,
+              "dist_south_border_km": 584.81,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.0,
+              "homicide_rate_neighbors": 10.06,
+              "disappeared_total_neighbors": 1.4,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 0.99
+            }
+          },
+          {
+            "cluster": 1,
+            "n_municipalities": 123,
+            "n_positives": 39,
+            "share_positives": 0.317,
+            "n_pool": 84,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 47646.0,
+              "avg_schooling_years": 8.38,
+              "homicides": 8.0,
+              "homicide_rate": 19.18,
+              "homicides_sd": 4.04,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 41.0,
+              "disappeared_men": 36.0,
+              "urban_area_pct": 1.37,
+              "dist_us_border_km": 683.34,
+              "dist_south_border_km": 1102.13,
+              "fosa_previous_year_neighbors": 0.25,
+              "fosa_ever_neighbors": 0.75,
+              "homicide_rate_neighbors": 27.01,
+              "disappeared_total_neighbors": 79.67,
+              "total_marijuana_kg_neighbors": 38.47,
+              "homicides_sd_neighbors": 6.99
+            }
+          },
+          {
+            "cluster": 2,
+            "n_municipalities": 173,
+            "n_positives": 30,
+            "share_positives": 0.173,
+            "n_pool": 143,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 16325.0,
+              "avg_schooling_years": 7.73,
+              "homicides": 3.0,
+              "homicide_rate": 21.91,
+              "homicides_sd": 2.65,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 13.0,
+              "disappeared_men": 11.0,
+              "urban_area_pct": 0.73,
+              "dist_us_border_km": 595.6,
+              "dist_south_border_km": 1157.06,
+              "fosa_previous_year_neighbors": 0.33,
+              "fosa_ever_neighbors": 0.75,
+              "homicide_rate_neighbors": 33.92,
+              "disappeared_total_neighbors": 99.25,
+              "total_marijuana_kg_neighbors": 119.82,
+              "homicides_sd_neighbors": 10.01
+            }
+          },
+          {
+            "cluster": 3,
+            "n_municipalities": 138,
+            "n_positives": 7,
+            "share_positives": 0.051,
+            "n_pool": 131,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 11545.0,
+              "avg_schooling_years": 9.7,
+              "homicides": 0.5,
+              "homicide_rate": 1.18,
+              "homicides_sd": 0.58,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 1.0,
+              "disappeared_men": 1.0,
+              "urban_area_pct": 21.31,
+              "dist_us_border_km": 747.75,
+              "dist_south_border_km": 730.45,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.17,
+              "homicide_rate_neighbors": 11.17,
+              "disappeared_total_neighbors": 4.4,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 1.78
+            }
+          },
+          {
+            "cluster": 4,
+            "n_municipalities": 343,
+            "n_positives": 4,
+            "share_positives": 0.012,
+            "n_pool": 339,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 11166.0,
+              "avg_schooling_years": 6.83,
+              "homicides": 2.0,
+              "homicide_rate": 21.59,
+              "homicides_sd": 1.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 1.0,
+              "disappeared_men": 0.0,
+              "urban_area_pct": 0.94,
+              "dist_us_border_km": 869.73,
+              "dist_south_border_km": 636.94,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.12,
+              "homicide_rate_neighbors": 14.09,
+              "disappeared_total_neighbors": 2.86,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 1.51
+            }
+          },
+          {
+            "cluster": 5,
+            "n_municipalities": 186,
+            "n_positives": 23,
+            "share_positives": 0.124,
+            "n_pool": 163,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 34889.5,
+              "avg_schooling_years": 8.3,
+              "homicides": 6.0,
+              "homicide_rate": 14.48,
+              "homicides_sd": 2.94,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 23.0,
+              "disappeared_men": 18.5,
+              "urban_area_pct": 2.08,
+              "dist_us_border_km": 759.96,
+              "dist_south_border_km": 754.01,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.5,
+              "homicide_rate_neighbors": 14.52,
+              "disappeared_total_neighbors": 26.0,
+              "total_marijuana_kg_neighbors": 0.44,
+              "homicides_sd_neighbors": 2.67
+            }
+          },
+          {
+            "cluster": 6,
+            "n_municipalities": 16,
+            "n_positives": 14,
+            "share_positives": 0.875,
+            "n_pool": 2,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 162955.5,
+              "avg_schooling_years": 9.88,
+              "homicides": 109.5,
+              "homicide_rate": 70.45,
+              "homicides_sd": 20.28,
+              "total_marijuana_kg": 4211.89,
+              "disappeared_total": 241.0,
+              "disappeared_men": 190.0,
+              "urban_area_pct": 1.12,
+              "dist_us_border_km": 0.0,
+              "dist_south_border_km": 2584.35,
+              "fosa_previous_year_neighbors": 0.83,
+              "fosa_ever_neighbors": 1.0,
+              "homicide_rate_neighbors": 73.61,
+              "disappeared_total_neighbors": 220.83,
+              "total_marijuana_kg_neighbors": 6165.67,
+              "homicides_sd_neighbors": 14.44
+            }
+          },
+          {
+            "cluster": 7,
+            "n_municipalities": 92,
+            "n_positives": 24,
+            "share_positives": 0.261,
+            "n_pool": 68,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 201749.5,
+              "avg_schooling_years": 10.42,
+              "homicides": 51.0,
+              "homicide_rate": 20.9,
+              "homicides_sd": 11.52,
+              "total_marijuana_kg": 1.78,
+              "disappeared_total": 130.0,
+              "disappeared_men": 91.0,
+              "urban_area_pct": 32.62,
+              "dist_us_border_km": 726.32,
+              "dist_south_border_km": 842.16,
+              "fosa_previous_year_neighbors": 0.18,
+              "fosa_ever_neighbors": 0.65,
+              "homicide_rate_neighbors": 21.52,
+              "disappeared_total_neighbors": 135.53,
+              "total_marijuana_kg_neighbors": 59.93,
+              "homicides_sd_neighbors": 11.48
+            }
+          },
+          {
+            "cluster": 8,
+            "n_municipalities": 222,
+            "n_positives": 16,
+            "share_positives": 0.072,
+            "n_pool": 206,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 33490.0,
+              "avg_schooling_years": 8.43,
+              "homicides": 5.0,
+              "homicide_rate": 14.84,
+              "homicides_sd": 2.31,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 12.5,
+              "disappeared_men": 9.5,
+              "urban_area_pct": 2.3,
+              "dist_us_border_km": 732.55,
+              "dist_south_border_km": 827.43,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.33,
+              "homicide_rate_neighbors": 15.37,
+              "disappeared_total_neighbors": 23.54,
+              "total_marijuana_kg_neighbors": 0.63,
+              "homicides_sd_neighbors": 3.22
+            }
+          },
+          {
+            "cluster": 9,
+            "n_municipalities": 55,
+            "n_positives": 3,
+            "share_positives": 0.055,
+            "n_pool": 52,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 36160.0,
+              "avg_schooling_years": 7.25,
+              "homicides": 4.0,
+              "homicide_rate": 11.97,
+              "homicides_sd": 2.65,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 8.0,
+              "disappeared_men": 6.0,
+              "urban_area_pct": 0.67,
+              "dist_us_border_km": 1215.34,
+              "dist_south_border_km": 12.25,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.14,
+              "homicide_rate_neighbors": 19.05,
+              "disappeared_total_neighbors": 16.5,
+              "total_marijuana_kg_neighbors": 0.18,
+              "homicides_sd_neighbors": 4.06
+            }
+          },
+          {
+            "cluster": 10,
+            "n_municipalities": 257,
+            "n_positives": 5,
+            "share_positives": 0.019,
+            "n_pool": 252,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 8850.0,
+              "avg_schooling_years": 7.76,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.58,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 4.0,
+              "disappeared_men": 4.0,
+              "urban_area_pct": 0.41,
+              "dist_us_border_km": 667.06,
+              "dist_south_border_km": 1258.65,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.4,
+              "homicide_rate_neighbors": 9.57,
+              "disappeared_total_neighbors": 30.0,
+              "total_marijuana_kg_neighbors": 67.89,
+              "homicides_sd_neighbors": 2.03
+            }
+          },
+          {
+            "cluster": 11,
+            "n_municipalities": 69,
+            "n_positives": 46,
+            "share_positives": 0.667,
+            "n_pool": 23,
+            "medians": {
+              "fosa_previous_year": 1.0,
+              "fosa_ever": 1.0,
+              "population": 356786.0,
+              "avg_schooling_years": 10.18,
+              "homicides": 88.0,
+              "homicide_rate": 30.49,
+              "homicides_sd": 20.07,
+              "total_marijuana_kg": 632.08,
+              "disappeared_total": 378.0,
+              "disappeared_men": 325.0,
+              "urban_area_pct": 7.69,
+              "dist_us_border_km": 675.08,
+              "dist_south_border_km": 1148.2,
+              "fosa_previous_year_neighbors": 0.33,
+              "fosa_ever_neighbors": 0.78,
+              "homicide_rate_neighbors": 30.15,
+              "disappeared_total_neighbors": 91.17,
+              "total_marijuana_kg_neighbors": 169.04,
+              "homicides_sd_neighbors": 8.1
+            }
+          },
+          {
+            "cluster": 12,
+            "n_municipalities": 256,
+            "n_positives": 0,
+            "share_positives": 0.0,
+            "n_pool": 256,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 0.0,
+              "population": 1919.5,
+              "avg_schooling_years": 7.1,
+              "homicides": 0.0,
+              "homicide_rate": 0.0,
+              "homicides_sd": 0.0,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 0.0,
+              "disappeared_men": 0.0,
+              "urban_area_pct": 1.75,
+              "dist_us_border_km": 901.25,
+              "dist_south_border_km": 529.58,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.0,
+              "homicide_rate_neighbors": 0.0,
+              "disappeared_total_neighbors": 0.25,
+              "total_marijuana_kg_neighbors": 0.0,
+              "homicides_sd_neighbors": 0.29
+            }
+          },
+          {
+            "cluster": 13,
+            "n_municipalities": 94,
+            "n_positives": 18,
+            "share_positives": 0.191,
+            "n_pool": 76,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 38754.5,
+              "avg_schooling_years": 8.25,
+              "homicides": 6.0,
+              "homicide_rate": 13.06,
+              "homicides_sd": 3.61,
+              "total_marijuana_kg": 373.67,
+              "disappeared_total": 33.5,
+              "disappeared_men": 30.0,
+              "urban_area_pct": 0.52,
+              "dist_us_border_km": 648.84,
+              "dist_south_border_km": 1279.27,
+              "fosa_previous_year_neighbors": 0.2,
+              "fosa_ever_neighbors": 0.5,
+              "homicide_rate_neighbors": 17.36,
+              "disappeared_total_neighbors": 49.83,
+              "total_marijuana_kg_neighbors": 206.58,
+              "homicides_sd_neighbors": 3.8
+            }
+          },
+          {
+            "cluster": 14,
+            "n_municipalities": 29,
+            "n_positives": 8,
+            "share_positives": 0.276,
+            "n_pool": 21,
+            "medians": {
+              "fosa_previous_year": 0.0,
+              "fosa_ever": 1.0,
+              "population": 13135.0,
+              "avg_schooling_years": 8.59,
+              "homicides": 2.0,
+              "homicide_rate": 3.68,
+              "homicides_sd": 1.53,
+              "total_marijuana_kg": 0.0,
+              "disappeared_total": 58.0,
+              "disappeared_men": 51.0,
+              "urban_area_pct": 0.31,
+              "dist_us_border_km": 0.0,
+              "dist_south_border_km": 1542.55,
+              "fosa_previous_year_neighbors": 0.0,
+              "fosa_ever_neighbors": 0.67,
+              "homicide_rate_neighbors": 28.37,
+              "disappeared_total_neighbors": 71.5,
+              "total_marijuana_kg_neighbors": 8.52,
+              "homicides_sd_neighbors": 2.89
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "optimize_negatives",
+      "arguments": {
+        "clustering_id": "C4",
+        "diversity_weight": 0.15
+      },
+      "result": {
+        "selection_id": "S3",
+        "safety": 0.97,
+        "diversity": 0.768,
+        "J": 0.939,
+        "n_clusters_used": 12,
+        "taken": [
+          {
+            "cluster": 0,
+            "n_taken": 44,
+            "share_positives": 0.005
+          },
+          {
+            "cluster": 2,
+            "n_taken": 3,
+            "share_positives": 0.173
+          },
+          {
+            "cluster": 3,
+            "n_taken": 22,
+            "share_positives": 0.051
+          },
+          {
+            "cluster": 4,
+            "n_taken": 40,
+            "share_positives": 0.012
+          },
+          {
+            "cluster": 5,
+            "n_taken": 7,
+            "share_positives": 0.124
+          },
+          {
+            "cluster": 7,
+            "n_taken": 1,
+            "share_positives": 0.261
+          },
+          {
+            "cluster": 8,
+            "n_taken": 16,
+            "share_positives": 0.072
+          },
+          {
+            "cluster": 9,
+            "n_taken": 20,
+            "share_positives": 0.055
+          },
+          {
+            "cluster": 10,
+            "n_taken": 35,
+            "share_positives": 0.019
+          },
+          {
+            "cluster": 12,
+            "n_taken": 47,
+            "share_positives": 0.0
+          },
+          {
+            "cluster": 13,
+            "n_taken": 3,
+            "share_positives": 0.191
+          },
+          {
+            "cluster": 14,
+            "n_taken": 1,
+            "share_positives": 0.276
+          }
+        ],
+        "medians": {
+          "fosa_previous_year": {
+            "positives": 0.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever": {
+            "positives": 1.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "population": {
+            "positives": 68781.0,
+            "pool": 11680.0,
+            "selection": 8385.0
+          },
+          "avg_schooling_years": {
+            "positives": 9.22,
+            "pool": 7.57,
+            "selection": 7.42
+          },
+          "homicides": {
+            "positives": 14.0,
+            "pool": 1.0,
+            "selection": 0.0
+          },
+          "homicide_rate": {
+            "positives": 20.99,
+            "pool": 5.46,
+            "selection": 0.0
+          },
+          "homicides_sd": {
+            "positives": 5.86,
+            "pool": 1.0,
+            "selection": 0.58
+          },
+          "total_marijuana_kg": {
+            "positives": 0.55,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "disappeared_total": {
+            "positives": 63.0,
+            "pool": 3.0,
+            "selection": 1.0
+          },
+          "disappeared_men": {
+            "positives": 51.0,
+            "pool": 2.0,
+            "selection": 1.0
+          },
+          "urban_area_pct": {
+            "positives": 2.13,
+            "pool": 1.31,
+            "selection": 1.19
+          },
+          "dist_us_border_km": {
+            "positives": 643.46,
+            "pool": 786.72,
+            "selection": 863.59
+          },
+          "dist_south_border_km": {
+            "positives": 1096.85,
+            "pool": 717.28,
+            "selection": 603.92
+          },
+          "fosa_previous_year_neighbors": {
+            "positives": 0.22,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever_neighbors": {
+            "positives": 0.67,
+            "pool": 0.22,
+            "selection": 0.11
+          },
+          "homicide_rate_neighbors": {
+            "positives": 25.18,
+            "pool": 12.25,
+            "selection": 8.82
+          },
+          "disappeared_total_neighbors": {
+            "positives": 63.38,
+            "pool": 9.62,
+            "selection": 3.83
+          },
+          "total_marijuana_kg_neighbors": {
+            "positives": 55.98,
+            "pool": 0.1,
+            "selection": 0.0
+          },
+          "homicides_sd_neighbors": {
+            "positives": 5.87,
+            "pool": 1.87,
+            "selection": 1.35
+          }
+        }
+      }
+    },
+    {
+      "name": "optimize_negatives",
+      "arguments": {
+        "clustering_id": "C4",
+        "diversity_weight": 0.1
+      },
+      "result": {
+        "selection_id": "S4",
+        "safety": 0.981,
+        "diversity": 0.692,
+        "J": 0.952,
+        "n_clusters_used": 10,
+        "taken": [
+          {
+            "cluster": 0,
+            "n_taken": 52,
+            "share_positives": 0.005
+          },
+          {
+            "cluster": 2,
+            "n_taken": 1,
+            "share_positives": 0.173
+          },
+          {
+            "cluster": 3,
+            "n_taken": 17,
+            "share_positives": 0.051
+          },
+          {
+            "cluster": 4,
+            "n_taken": 44,
+            "share_positives": 0.012
+          },
+          {
+            "cluster": 5,
+            "n_taken": 3,
+            "share_positives": 0.124
+          },
+          {
+            "cluster": 8,
+            "n_taken": 10,
+            "share_positives": 0.072
+          },
+          {
+            "cluster": 9,
+            "n_taken": 15,
+            "share_positives": 0.055
+          },
+          {
+            "cluster": 10,
+            "n_taken": 37,
+            "share_positives": 0.019
+          },
+          {
+            "cluster": 12,
+            "n_taken": 59,
+            "share_positives": 0.0
+          },
+          {
+            "cluster": 13,
+            "n_taken": 1,
+            "share_positives": 0.191
+          }
+        ],
+        "medians": {
+          "fosa_previous_year": {
+            "positives": 0.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever": {
+            "positives": 1.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "population": {
+            "positives": 68781.0,
+            "pool": 11680.0,
+            "selection": 5574.0
+          },
+          "avg_schooling_years": {
+            "positives": 9.22,
+            "pool": 7.57,
+            "selection": 7.3
+          },
+          "homicides": {
+            "positives": 14.0,
+            "pool": 1.0,
+            "selection": 0.0
+          },
+          "homicide_rate": {
+            "positives": 20.99,
+            "pool": 5.46,
+            "selection": 0.0
+          },
+          "homicides_sd": {
+            "positives": 5.86,
+            "pool": 1.0,
+            "selection": 0.58
+          },
+          "total_marijuana_kg": {
+            "positives": 0.55,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "disappeared_total": {
+            "positives": 63.0,
+            "pool": 3.0,
+            "selection": 1.0
+          },
+          "disappeared_men": {
+            "positives": 51.0,
+            "pool": 2.0,
+            "selection": 0.0
+          },
+          "urban_area_pct": {
+            "positives": 2.13,
+            "pool": 1.31,
+            "selection": 1.18
+          },
+          "dist_us_border_km": {
+            "positives": 643.46,
+            "pool": 786.72,
+            "selection": 855.18
+          },
+          "dist_south_border_km": {
+            "positives": 1096.85,
+            "pool": 717.28,
+            "selection": 589.93
+          },
+          "fosa_previous_year_neighbors": {
+            "positives": 0.22,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever_neighbors": {
+            "positives": 0.67,
+            "pool": 0.22,
+            "selection": 0.1
+          },
+          "homicide_rate_neighbors": {
+            "positives": 25.18,
+            "pool": 12.25,
+            "selection": 8.59
+          },
+          "disappeared_total_neighbors": {
+            "positives": 63.38,
+            "pool": 9.62,
+            "selection": 3.17
+          },
+          "total_marijuana_kg_neighbors": {
+            "positives": 55.98,
+            "pool": 0.1,
+            "selection": 0.0
+          },
+          "homicides_sd_neighbors": {
+            "positives": 5.87,
+            "pool": 1.87,
+            "selection": 1.15
+          }
+        }
+      }
+    },
+    {
+      "name": "optimize_negatives",
+      "arguments": {
+        "clustering_id": "C4",
+        "diversity_weight": 0.2
+      },
+      "result": {
+        "selection_id": "S5",
+        "safety": 0.959,
+        "diversity": 0.819,
+        "J": 0.931,
+        "n_clusters_used": 13,
+        "taken": [
+          {
+            "cluster": 0,
+            "n_taken": 38,
+            "share_positives": 0.005
+          },
+          {
+            "cluster": 1,
+            "n_taken": 1,
+            "share_positives": 0.317
+          },
+          {
+            "cluster": 2,
+            "n_taken": 6,
+            "share_positives": 0.173
+          },
+          {
+            "cluster": 3,
+            "n_taken": 23,
+            "share_positives": 0.051
+          },
+          {
+            "cluster": 4,
+            "n_taken": 36,
+            "share_positives": 0.012
+          },
+          {
+            "cluster": 5,
+            "n_taken": 11,
+            "share_positives": 0.124
+          },
+          {
+            "cluster": 7,
+            "n_taken": 2,
+            "share_positives": 0.261
+          },
+          {
+            "cluster": 8,
+            "n_taken": 19,
+            "share_positives": 0.072
+          },
+          {
+            "cluster": 9,
+            "n_taken": 22,
+            "share_positives": 0.055
+          },
+          {
+            "cluster": 10,
+            "n_taken": 33,
+            "share_positives": 0.019
+          },
+          {
+            "cluster": 12,
+            "n_taken": 41,
+            "share_positives": 0.0
+          },
+          {
+            "cluster": 13,
+            "n_taken": 5,
+            "share_positives": 0.191
+          },
+          {
+            "cluster": 14,
+            "n_taken": 2,
+            "share_positives": 0.276
+          }
+        ],
+        "medians": {
+          "fosa_previous_year": {
+            "positives": 0.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever": {
+            "positives": 1.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "population": {
+            "positives": 68781.0,
+            "pool": 11680.0,
+            "selection": 8192.0
+          },
+          "avg_schooling_years": {
+            "positives": 9.22,
+            "pool": 7.57,
+            "selection": 7.49
+          },
+          "homicides": {
+            "positives": 14.0,
+            "pool": 1.0,
+            "selection": 1.0
+          },
+          "homicide_rate": {
+            "positives": 20.99,
+            "pool": 5.46,
+            "selection": 1.71
+          },
+          "homicides_sd": {
+            "positives": 5.86,
+            "pool": 1.0,
+            "selection": 0.58
+          },
+          "total_marijuana_kg": {
+            "positives": 0.55,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "disappeared_total": {
+            "positives": 63.0,
+            "pool": 3.0,
+            "selection": 1.0
+          },
+          "disappeared_men": {
+            "positives": 51.0,
+            "pool": 2.0,
+            "selection": 1.0
+          },
+          "urban_area_pct": {
+            "positives": 2.13,
+            "pool": 1.31,
+            "selection": 1.32
+          },
+          "dist_us_border_km": {
+            "positives": 643.46,
+            "pool": 786.72,
+            "selection": 850.04
+          },
+          "dist_south_border_km": {
+            "positives": 1096.85,
+            "pool": 717.28,
+            "selection": 639.02
+          },
+          "fosa_previous_year_neighbors": {
+            "positives": 0.22,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever_neighbors": {
+            "positives": 0.67,
+            "pool": 0.22,
+            "selection": 0.17
+          },
+          "homicide_rate_neighbors": {
+            "positives": 25.18,
+            "pool": 12.25,
+            "selection": 9.28
+          },
+          "disappeared_total_neighbors": {
+            "positives": 63.38,
+            "pool": 9.62,
+            "selection": 7.0
+          },
+          "total_marijuana_kg_neighbors": {
+            "positives": 55.98,
+            "pool": 0.1,
+            "selection": 0.0
+          },
+          "homicides_sd_neighbors": {
+            "positives": 5.87,
+            "pool": 1.87,
+            "selection": 1.62
+          }
+        }
+      }
+    },
+    {
+      "name": "optimize_negatives",
+      "arguments": {
+        "clustering_id": "C2",
+        "diversity_weight": 0.15
+      },
+      "result": {
+        "selection_id": "S6",
+        "safety": 0.965,
+        "diversity": 0.778,
+        "J": 0.937,
+        "n_clusters_used": 8,
+        "taken": [
+          {
+            "cluster": 0,
+            "n_taken": 51,
+            "share_positives": 0.015
+          },
+          {
+            "cluster": 1,
+            "n_taken": 4,
+            "share_positives": 0.212
+          },
+          {
+            "cluster": 2,
+            "n_taken": 15,
+            "share_positives": 0.109
+          },
+          {
+            "cluster": 3,
+            "n_taken": 1,
+            "share_positives": 0.37
+          },
+          {
+            "cluster": 5,
+            "n_taken": 33,
+            "share_positives": 0.049
+          },
+          {
+            "cluster": 6,
+            "n_taken": 39,
+            "share_positives": 0.037
+          },
+          {
+            "cluster": 7,
+            "n_taken": 62,
+            "share_positives": 0.001
+          },
+          {
+            "cluster": 8,
+            "n_taken": 34,
+            "share_positives": 0.047
+          }
+        ],
+        "medians": {
+          "fosa_previous_year": {
+            "positives": 0.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever": {
+            "positives": 1.0,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "population": {
+            "positives": 68781.0,
+            "pool": 11680.0,
+            "selection": 12753.0
+          },
+          "avg_schooling_years": {
+            "positives": 9.22,
+            "pool": 7.57,
+            "selection": 7.54
+          },
+          "homicides": {
+            "positives": 14.0,
+            "pool": 1.0,
+            "selection": 1.0
+          },
+          "homicide_rate": {
+            "positives": 20.99,
+            "pool": 5.46,
+            "selection": 4.14
+          },
+          "homicides_sd": {
+            "positives": 5.86,
+            "pool": 1.0,
+            "selection": 0.58
+          },
+          "total_marijuana_kg": {
+            "positives": 0.55,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "disappeared_total": {
+            "positives": 63.0,
+            "pool": 3.0,
+            "selection": 2.0
+          },
+          "disappeared_men": {
+            "positives": 51.0,
+            "pool": 2.0,
+            "selection": 2.0
+          },
+          "urban_area_pct": {
+            "positives": 2.13,
+            "pool": 1.31,
+            "selection": 1.09
+          },
+          "dist_us_border_km": {
+            "positives": 643.46,
+            "pool": 786.72,
+            "selection": 803.89
+          },
+          "dist_south_border_km": {
+            "positives": 1096.85,
+            "pool": 717.28,
+            "selection": 669.34
+          },
+          "fosa_previous_year_neighbors": {
+            "positives": 0.22,
+            "pool": 0.0,
+            "selection": 0.0
+          },
+          "fosa_ever_neighbors": {
+            "positives": 0.67,
+            "pool": 0.22,
+            "selection": 0.14
+          },
+          "homicide_rate_neighbors": {
+            "positives": 25.18,
+            "pool": 12.25,
+            "selection": 10.32
+          },
+          "disappeared_total_neighbors": {
+            "positives": 63.38,
+            "pool": 9.62,
+            "selection": 8.6
+          },
+          "total_marijuana_kg_neighbors": {
+            "positives": 55.98,
+            "pool": 0.1,
+            "selection": 0.05
+          },
+          "homicides_sd_neighbors": {
+            "positives": 5.87,
+            "pool": 1.87,
+            "selection": 1.85
+          }
+        }
+      }
+    },
+    {
+      "name": "submit_negatives",
+      "arguments": {
+        "selection_id": "S6",
+        "criteria": "We partitioned the municipalities into 10 clusters (k=10) and optimized negative selection with a diversity weight of w=0.15 to balance high safety (0.965) with strong diversity (0.778). At k=10, the clustering isolates distinct geographic and socio-demographic profiles (e.g., southern border, urbanized, and low-violence rural regions). Setting w=0.15 draws over 91% of negatives from clusters with less than 5% positive findings while distributing samples across 8 clusters, ensuring the model avoids learning a trivial zero-violence baseline and can effectively rank intermediate municipalities."
+      },
+      "result": {
+        "status": "accepted"
+      }
+    }
+  ],
+  "submission": {
+    "selection_id": "S6",
+    "criteria": "We partitioned the municipalities into 10 clusters (k=10) and optimized negative selection with a diversity weight of w=0.15 to balance high safety (0.965) with strong diversity (0.778). At k=10, the clustering isolates distinct geographic and socio-demographic profiles (e.g., southern border, urbanized, and low-violence rural regions). Setting w=0.15 draws over 91% of negatives from clusters with less than 5% positive findings while distributing samples across 8 clusters, ensuring the model avoids learning a trivial zero-violence baseline and can effectively rank intermediate municipalities."
+  },
+  "final_text": "The selection of 239 negative examples has been submitted and accepted (`selection_id: S6`).\n\n### Methodology & Rationale\n\n1. **Clustering Exploration ($K=10$):**\n   - Partitioning the municipalities into 10 clusters cleanly separated distinct structural, geographic, and socio-demographic profiles across Mexico.\n   - It identified clear low-risk clusters:\n     - **Cluster 7:** Small rural municipalities with essentially zero homicides, zero disappearances, and a positive finding rate of only 0.1% (1 positive out of 674).\n     - **Cluster 0:** Small rural municipalities with low homicide rates and near-zero disappearances (1.5% positive rate).\n     - **Cluster 6:** Municipalities with low violence and modest disappearances (3.7% positive rate).\n     - **Cluster 8:** Urbanized municipalities with higher schooling levels ($9.6$ years) and moderate density, but low clandestine grave incidence (4.7% positive rate).\n     - **Cluster 5:** Southern border municipalities with unique geographic traits and low grave incidence (4.9% positive rate).\n   - Higher-risk clusters (Clusters 1, 3, 4, 9) captured high-violence urban centers and northern border corridors with positive rates up to 64.7%.\n\n2. **Diversity Weight Optimization ($w = 0.15$):**\n   - We compared diversity weights across $w \\in [0.10, 0.20]$ on $K=10$ and $K=15$.\n   - A diversity weight of $w = 0.15$ on $K=10$ achieved an exceptional balance:\n     - **Safety:** $0.965$ (96.5% expected non-positives; over 91.6% of the 239 negatives come from clusters with $< 5\\%$ positive findings).\n     - **Diversity:** $0.778$ (spread across 8 distinct clusters).\n     - **Representativeness:** The medians of the selected negative set closely mirror the broader pool medians (e.g., median population of $12,753$ vs. $11,680$ in the pool; median homicides of $1$ vs. $1$; median schooling of $7.54$ vs. $7.57$).\n\n3. **Prevention of Trivial Classifiers:**\n   - Selecting only extreme zero-crime cases would cause the random forest to learn a trivial heuristic (such as predicting findings strictly on non-zero homicides or population thresholds).\n   - By including diverse negative profiles—from small rural villages to urbanized and southern border municipalities—the model can generalize robustly and reliably rank municipalities across the entire country."
+}
