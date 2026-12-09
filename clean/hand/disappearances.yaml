@@ -1,6 +1,6 @@
 # Disappeared and not located persons (RNPDNO status 7), scraped by SW on
 # 2026-12-03 with reqrnpdno (extraer_por_estados), disappearance dates
-# 1900-01-01 to 2024-12-31. Read by src/5_clean_disappearances.ipynb
+# 1900-01-01 to 2024-12-31. Read by src/9_clean_disappearances.py
 folder: estados
 
 # Files that are not one state: 0 = national total by state; 33 = state

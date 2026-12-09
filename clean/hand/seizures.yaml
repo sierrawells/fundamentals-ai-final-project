@@ -1,7 +1,7 @@
 # Drug seizures from Mexico Unido Contra la Delincuencia (MUCD), "Acciones
 # antidrogas" database (June 2023), built from transparency requests to
 # SEDENA, SEMAR, Policia Federal (PF) and Guardia Nacional (GN).
-# Read by src/4_clean_seizures.ipynb
+# Read by src/8_clean_seizures.py
 file: antidrog_1990-2022_062023.csv
 encoding: latin-1
 

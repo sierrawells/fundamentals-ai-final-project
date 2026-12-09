@@ -1,4 +1,4 @@
-# Homicide predictors, read by src/3_clean_homicides.ipynb
+# Homicide predictors, read by src/3_clean_homicides.py
 
 # Years of OCCURRENCE kept. Open data starts with deaths registered in 2012;
 # deaths that occurred in 2025 and were registered late (2026) are missing.

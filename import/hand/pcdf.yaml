@@ -1,5 +1,5 @@
 # Plataforma Ciudadana de Fosas (Article 19, Data Civica, PDH Ibero)
-# Database download, read by src/1_import_fosas.ipynb
+# Database download, read by src/1_import_fosas.py
 url: https://plataformaciudadanadefosas.org/assets/bases_pcdf-2025.zip
 zip_file: bases_pcdf-2025.zip
 downloaded: 2026-12-03

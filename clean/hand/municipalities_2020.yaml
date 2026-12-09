@@ -1,5 +1,5 @@
 # Municipalities created after the 2020 census -> the 2020 municipality
-# they were split from. Read by src/1_clean_fosas.ipynb to add cvegeo_2020,
+# they were split from. Read by src/1_clean_fosas.py to add cvegeo_2020,
 # so the grave panel can be matched to 2020 predictors.
 # Sources: state congress decrees creating each municipality (checked
 # 2026-12-03); Juan Jose Rios should be confirmed against Sinaloa's decree.

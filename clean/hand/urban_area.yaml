@@ -1,5 +1,5 @@
 # Share of each municipality's area covered by urban localities, read by
-# src/6_clean_urban_area.ipynb
+# src/4_clean_urban_area.py
 # Values of the Marco Geoestadistico's AMBITO field that count as urban.
 # Add Rural to also count rural localities with city blocks (amanzanadas).
 ambito_counted: [Urbana]

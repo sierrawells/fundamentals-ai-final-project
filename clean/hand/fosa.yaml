@@ -1,5 +1,5 @@
 # Definition of the municipality-year "fosa" variable, read by
-# src/1_clean_fosas.ipynb
+# src/1_clean_fosas.py
 
 # fosa = 1 when any source reports at least this many graves in the
 # municipality that year, else 0

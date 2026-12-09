@@ -12,8 +12,10 @@ venv/
 # OS / editor clutter
 .DS_Store
 
-# Raw downloads and large course files
+# Raw downloads (about 650 MB; make rebuild downloads them again), partial
+# downloads, and large course files
 *.zip
+*.part
 *.pptx
 
 # Local Claude Code settings (not part of the project)

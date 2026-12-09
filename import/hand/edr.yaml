@@ -1,5 +1,5 @@
 # Estadisticas de Defunciones Registradas (EDR), INEGI: open data, one zip
-# per year of REGISTRATION. Read by src/3_import_homicides.ipynb
+# per year of REGISTRATION. Read by src/3_import_homicides.py
 # Download page: https://www.inegi.org.mx/programas/edr/#datos_abiertos
 # (the open-data section starts with deaths registered in 2012)
 folder: edr
