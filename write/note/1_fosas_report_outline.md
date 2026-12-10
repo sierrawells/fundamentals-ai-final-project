@@ -1,6 +1,6 @@
 # Report outline: `write/src/1_fosas_report.Rmd`
 
-Working draft, 2026-12-08. Assumes the article is in **English** (like the
+Working draft, 2026-12-08 (updated 2026-12-09 with the negatives-per-cluster analysis). Assumes the article is in **English** (like the
 notebook) and in the **first-person singular** ("I trained…"), as in the
 notebook. Both still to confirm.
 
@@ -41,7 +41,12 @@ graves. Giving the agent k-means and an exact optimization as tools kept it
 from that shortcut, but its forest did no better than one trained with
 random negatives (0.825 vs. 0.815 on each method's own test set; 0.809 vs.
 0.814 on the shared one), and its advantage is within the range of random
-selection across 30 seeds (0.799 to 0.823).
+selection across 30 seeds (0.799 to 0.823). The reason is built into the
+tools: the agent only chose how many negatives to take from each cluster, and
+the tool drew them at random inside each one. Only 59 of its 239 negatives
+ended up in different clusters than a random draw would put them in, so its
+selection was a random draw with a small tilt away from clusters with many
+positives.
 
 This links the two priorities: for the thesis, it shows that negatives
 change what the model learns and that random selection from the pool is a
@@ -58,10 +63,12 @@ where it doesn't (it didn't find better negatives than chance).
 | 2020 vs. 2025 municipalities, data pipeline, Makefiles | **Cut** (one sentence + repo link) | engineering, not argument |
 | Method 2 (agent without tools): prompt, JSON answer | **Medium** | it's the contrast that makes method 3 meaningful |
 | Method 3 (agent with tools): tools, Safety/Diversity/J, agent loop | **Full** | 45 of the rubric's points |
-| What the agent tried (C1–C4, S1–S6) | **Short table** | shows the agent's reasoning (agent design) |
+| What the agent tried (C1–C4, S1–S6) | **Two sentences** | shows the agent's reasoning (agent design); the cluster table does more for the argument |
 | Choosing *K* (silhouette, variance explained) | **Two sentences** | supports the "continuum, not clusters" point |
 | Random forest settings | **One paragraph** | standard; Breiman |
-| 4.1 negatives' medians + 2025 findings | **Full** (key table) | shows the shortcut directly |
+| 2.4 negatives per cluster | **Full** (key table) | explains why method 3 ≈ random, and shows method 2's shortcut in one number |
+| 4.1 negatives' medians | **One sentence** | the cluster table shows the shortcut more directly |
+| 4.1 negatives with a 2025 finding | **Full** (in Table II) | the safety measure |
 | 4.2 geographic ROC, seed check | **Full** (key figure + table) | the main result |
 | 4.3 score correlations | **Medium**: *r* values in text, figure only if space | explains why AUCs match |
 | 4.4 variable importance | **Cut** or one sentence | descriptive, doesn't change the argument |
@@ -81,7 +88,9 @@ negatives of a clandestine-grave model* (or keep the notebook's title).
 
 One paragraph: problem (no reliable absences), what I compare (three ways of
 choosing negatives), how (forest trained on 2024, evaluated on 2025 with the
-geographic ROC), main result (numbers above), one-line implication.
+geographic ROC), main result (numbers above) and its mechanism ("…because
+its tools reduced its choice to a lightly tilted random draw"), one-line
+implication.
 
 Index Terms: clandestine graves, Mexico, positive-unlabeled learning,
 pseudo-absences, random forest, LLM agents, tool calling, k-means.
@@ -99,7 +108,7 @@ pseudo-absences, random forest, LLM agents, tool calling, k-means.
 * **How it's been handled:** HRDAG, Data Cívica and PDH Ibero (2017) chose
   100 negatives by expert judgment. Other fosa models avoid absences
   (presence-only MaxEnt, Silván-Cárdenas et al., 2019, from the thesis
-  proposal). The same problem appears as *pseudo-absences* in species
+  proposal). Explain the benefits/advantages of a supervised model vs. unsupervised (this can come from research proposal as well). The same problem of modeling negatives appears as *pseudo-absences* in species
   distribution models and *positive-unlabeled learning* in machine learning
   [verify and cite: Barbet-Massin et al., 2012; Elkan and Noto, 2008; Bekker
   and Davis, 2020].
@@ -132,18 +141,28 @@ from the notebook) reads anonymized tables of the positives and the pool and
 returns 239 ids as JSON. What is sent (aggregated public statistics, no names
 or codes) and why that matters with the free tier.
 
-**C. Agent with tools** (~550 words + **Fig. 1** + **Table III**).
+**C. Agent with tools** (~550 words + **Fig. 1**).
 * Fig. 1: the agent loop (Gemini decides → tool call → result → next call
-  → submit). Built from the system instruction and the two tools.
+  → submit), including the tool's last step: draw municipalities at random
+  within each cluster. Built from the system instruction and the two tools.
 * Tool 1, `cluster_municipalities`: k-means on standardized predictors,
   returning cluster profiles, not municipalities. Why k-means: the agent can
-  reason about a few groups, not 2,230 rows (course technique, S20).
+  reason about (TODO: change wording) a few groups, not 2,230 rows (course technique, S20).
 * Tool 2, the exact optimization: how many negatives to take from each
   cluster, maximizing J = (1 − w)·Safety + w·Diversity (formulas from the
   notebook). Why Diversity: to stop the shortcut of method 2 (course
   technique, S22).
-* The agent chooses K and w. **Table III:** what it tried (C1–C4, S1–S6)
-  and what it submitted (K = 10, w = 0.15, 8 clusters used). Two sentences
+  * **How it picks municipalities:** it sets the counts per cluster, then
+    draws municipalities at random inside each cluster (stratified random
+    sampling, with the counts chosen by the optimization).
+  * **What Diversity means:** evenness across clusters, not
+    representativeness of the pool. It rewards equal counts per cluster,
+    which is why the agent over-sampled two small clusters and
+    under-sampled the largest, safest one (cluster 7: 62 vs. 72
+    proportional).
+* The agent chooses K and w. Two sentences on what it tried (K = 6, 8, 10,
+  15; w = 0.10 to 0.20) and what it submitted (K = 10, w = 0.15, 8 clusters
+  used), with its justification. Two sentences
   on the silhouette check: K = 10 is close to the best K ≥ 6 (0.158 vs.
   0.161), but the silhouette is low everywhere, so k-means splits a
   continuum into strata.
@@ -161,22 +180,36 @@ or codes) and why that matters with the free tier.
   "better than random".
 * Second measure: share of each method's negatives with a 2025 finding.
 
-### IV. Results (~700 words + **Fig. 2** + **Table II**)
+### IV. Results (~700 words + **Fig. 2** + **Table II** + **Table III**)
 
 * **Table II (main results):** per method: negatives with a 2025 finding
   (random 11/239, 4.6%; no tools 0, 0%; with tools 10, 4.2%; pool 4.9%;
   random seeds 2.5–7.5%), AUC own test set, AUC shared test set, random
   seed range.
-* **A. The safest negatives make the worst forest.** Medians from 4.1 (no
-  graves ever, no homicides, no disappearances), 58% of its test
-  municipalities at probability ≥ 0.9 (30% exactly 1), AUC 0.734 / 0.745.
+* **Table III (negatives per cluster):** the 2.4 table: the agent with
+  tools' 10 clusters, sorted by share of positives; proportional, random,
+  agent without tools and agent with tools; subtotals for clusters with
+  ≥ 10% and < 10% positives; sum of difference vs. proportional. Caption
+  must say the clusters are the agent with tools' and the other two methods'
+  negatives are counted in them afterwards.
+* **A. The safest negatives make the worst forest.** 229 of its 239
+  negatives come from one cluster (the one with 0.1% positives), and none
+  from the five clusters with ≥ 10% positives (Table III); in one sentence,
+  the medians from 4.1 (no graves ever, no homicides, no disappearances).
+  58% of its test municipalities at probability ≥ 0.9 (30% exactly 1), AUC
+  0.734 / 0.745.
 * **B. Tools prevent the shortcut but don't beat chance.** 0.825 vs. 0.815
   (own), 0.809 vs. 0.814 (shared), within the 0.799–0.823 seed range.
   **Fig. 2:** geographic ROC curves, shared test set.
-* **C. Why the two good forests agree.** *r* = 0.95 between the agent with
-  tools and random (0.63 and 0.64 with the agent without tools): the tool
-  agent's negatives changed little of what the forest learned. Optional
-  **Fig. 3:** the score scatterplots, if there's room.
+* **C. Why the two good forests agree.** Start with the allocation
+  (Table III): the agent with tools took 20 negatives instead of 69 from the
+  clusters with ≥ 10% positives; 59 of its negatives changed cluster and the
+  other 180 are where a random draw would put them, drawn at random inside
+  each cluster. (TODO: explain where this 59/180 comes from, as well as the proportion of all negatives selected by the method that this represents. The part about where it comes from can go in a footnote.) Sums of difference vs. proportional: 26 random, 118 with
+  tools, 314 without tools. Then the consequence: *r* = 0.95 between the
+  agent with tools and random (0.63 and 0.64 with the agent without tools),
+  and AUCs within the seed range. Optional **Fig. 3:** the score
+  scatterplots, if there's room.
 
 ### V. Discussion: where the agent succeeds and fails (~450 words)
 
@@ -188,11 +221,26 @@ Prose, not bullets (this is the rubric's "evaluation" criterion):
 * **Fails:** doesn't find negatives safer than chance (4.2% vs. 4.6%),
   because clusters with few 2024 positives still hold 2025 findings; the
   objective rewards what the agent can see (2024), not what matters (2025).
+  Why it couldn't do better:
+  * its only lever (TODO: what does this mean?) was the count per cluster, and at w = 0.15 the tilt was
+    small (TODO: explain what the tilt here means);
+  * its tools gave it no information beyond the 2024 predictors the forest
+    already uses;
+  * the hidden positives that "safety" guards against barely affect the
+    ranking: a classifier trained on known positives vs. unlabeled examples
+    ranks like one trained on the true labels, if the known positives are a
+    random sample of all positives (positive-unlabeled learning, Elkan and
+    Noto, 2008, to verify). That assumption fails for fosas (findings depend
+    on who searches), which links to the limits.
 * **For the thesis:** "safe" is not the same as "informative"; random
-  selection from the pool is a strong baseline; any comparison of negatives
-  needs a seed distribution, not one draw.
+  selection from the pool is a strong baseline, because random negatives are
+  *representative*: a miniature of the test population, which matters more
+  than how safe they are. Safety and informativeness pull in opposite
+  directions (the most informative negatives look like positives). Any
+  comparison of negatives needs a seed distribution, not one draw.
 * **Limits:** one test year; tools and instructions are mine (these results
-  don't show that an agent *can't* beat random); the model predicts where
+  don't show that an agent *can't* beat random; a tool that chose individual
+  municipalities, or a different w, could behave differently); the model predicts where
   graves are *found*, not where they *exist* (depends on who searches and
   reports).
 
@@ -201,8 +249,7 @@ Prose, not bullets (this is the rubric's "evaluation" criterion):
 Land on a position, no recap: in this setting, the agent's value was
 avoiding a harmful choice rather than finding a better one. Close with the
 open question for the thesis (what information about absences would let
-any method, agent or not, beat chance?), or a short closing line tying back
-to the families who search.
+any method, agent or not, beat chance?).
 
 ### Code availability and use of AI (~60 words)
 
@@ -230,12 +277,13 @@ INEGI, RNPDNO, MUCD).
 | Fig. 3 (optional) | score scatterplots | `model/output/1_model_fosas_score_correlation.png` |
 | Table I | predictors and sources | README / notebook table, compressed |
 | Table II | main results | `model/output/1_model_fosas_metrics.csv` + notebook 4.1, seed check |
-| Table III | the agent's attempts | notebook "What the agent tried" |
+| Table III | negatives per cluster: three methods vs. proportional | `model/output/1_model_fosas_negatives_by_cluster.csv` |
 
 Numbers in the Rmd should come from the model outputs with inline R where
-possible, not typed by hand. That means saving two more small csv files from
-the notebook (negatives with a 2025 finding; seed check) and the agent's
-attempts table.
+possible, not typed by hand. The negatives-per-cluster csv already exists;
+that leaves two more small csv files to save from the notebook (negatives
+with a 2025 finding; seed check), plus the agent's attempts (for the numbers
+in III-C).
 
 ## Setting up the task
 
