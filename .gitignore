@@ -23,3 +23,11 @@ venv/
 
 # Working notes (not part of the deliverable)
 write/note/
+
+# Files knitting from RStudio writes next to the .Rmd (the real output is write/output/),
+# and the IEEE class file (TinyTeX installs it from CTAN when knitting)
+write/src/*.tex
+write/src/*.pdf
+write/src/*.log
+write/src/*_files/
+write/src/*.cls

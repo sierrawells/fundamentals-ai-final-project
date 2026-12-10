@@ -1,0 +1,5 @@
+clustering_id,K,silhouette,variance_explained
+C1,6,0.146,0.49
+C2,10,0.158,0.575
+C3,8,0.158,0.534
+C4,15,0.142,0.635

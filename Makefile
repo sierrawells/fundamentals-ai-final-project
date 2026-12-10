@@ -13,6 +13,8 @@
 #                plus the download). Use this right after a git clone.
 # make clean_output  deletes every generated file (keeps the agents' saved
 #                answers in model/output/).
+# make write     knits the article from the model outputs (needs R and LaTeX,
+#                so it is not part of make).
 
 VENV := .venv
 PYTHON := $(CURDIR)/$(VENV)/bin/python
@@ -25,7 +27,8 @@ INSTALLED := $(VENV)/installed.stamp
 	clean_output \
 	import \
 	clean \
-	model
+	model \
+	write
 
 all: model
 
@@ -40,9 +43,14 @@ clean_output:
 	-cd import && $(MAKE) clean
 	-cd clean && $(MAKE) clean
 	-cd model && $(MAKE) clean
+	-cd write && $(MAKE) clean
 
 # The model reads the clean outputs already in the repository, so by default
 # it does not depend on the import and clean tasks (make data runs them first)
+# The article reads the model outputs already in the repository
+write:
+	cd $@ && $(MAKE)
+
 model: $(INSTALLED)
 	cd $@ && $(MAKE) PYTHON=$(PYTHON)
 

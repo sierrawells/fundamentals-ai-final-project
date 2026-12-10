@@ -1,0 +1,14 @@
+K = 10,share_positives_2024,proportional,random,agent_no_tools,agent_with_tools
+cluster 4,0.647,1,2,0,0
+cluster 9,0.437,8,8,0,0
+cluster 3,0.37,9,7,0,1
+cluster 1,0.212,18,19,0,4
+cluster 2,0.109,33,29,0,15
+cluster 5,0.049,6,7,1,33
+cluster 8,0.047,18,16,8,34
+cluster 6,0.037,31,38,1,39
+cluster 0,0.015,43,46,0,51
+cluster 7,0.001,72,67,229,62
+clusters with ≥ 10% positives,,69,65,0,20
+clusters with < 10% positives,,170,174,239,219
+sum of difference vs. proportional,,0,26,314,118

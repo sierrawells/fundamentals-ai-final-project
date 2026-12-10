@@ -15,7 +15,7 @@ INPUTS := $(wildcard input/*)
 
 all: output/1_fosas_report.pdf
 
-output/1_fosas_report.pdf: src/1_fosas_report.Rmd src/IEEEtran.cls $(INPUTS)
+output/1_fosas_report.pdf: src/1_fosas_report.Rmd $(INPUTS)
 	Rscript -e 'rmarkdown::render("$<", output_dir = "output", quiet = TRUE)'
 
 clean:

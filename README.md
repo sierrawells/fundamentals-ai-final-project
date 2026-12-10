@@ -64,12 +64,15 @@ the current code in `cvegeo` and adds that parent in `cvegeo_2020` (equal to
 
 ## How tasks are organized
 
-The project has three tasks, run in this order:
+The project has four tasks, run in this order:
 
 * `import`: reads each raw source and reshapes it into a plain table,
   without dropping or recoding anything.
 * `clean`: turns each imported source into variables by 2020 municipality.
 * `model`: the main notebook (see above).
+* `write`: the article, [`write/src/1_fosas_report.Rmd`](write/src/1_fosas_report.Rmd),
+  knitted to `write/output/1_fosas_report.pdf` in the IEEE conference format.
+  Every number and figure in it comes from `model/output/`.
 
 Each task is a self-contained folder with some or all of these subdirectories:
 
@@ -142,6 +145,10 @@ timestamp, so `make data` finds nothing to rerun; use `make rebuild`.)
 
 `make clean_output` deletes every generated file except the agents' saved
 answers, which a new Gemini run would not reproduce.
+
+`make write` knits the article from the model outputs. It needs R (with
+`rmarkdown`, `rticles`, `knitr`, `dplyr`, `tidyr` and `jsonlite`) and LaTeX
+(for example TinyTeX), so it is not part of `make`.
 
 Within each task the Makefiles run the scripts in the order of their
 numbers: `import/src/0_...` to `7_...`, then `clean/src/1_...` to `9_...`,

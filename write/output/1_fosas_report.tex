@@ -316,7 +316,7 @@
 \usepackage[unicode=true]{hyperref}
 
 \hypersetup{
-            pdftitle={Where to Search? Random Selection vs.~Gemini Agents for Choosing the Negatives of a Clandestine Grave Model},
+            pdftitle={Where to Search? Random Selection vs.~Gemini Agents for Choosing the Training Negatives of a Clandestine Grave Model},
             pdfkeywords={clandestine graves, Mexico, positive-unlabeled
 learning, pseudo-absences, random forest, LLM agents, tool
 calling, k-means},
@@ -353,7 +353,7 @@ calling, k-means},
 % Linebreaks \\ can be used within to get better formatting as desired.
 % Do not put math or special symbols in the title.
 \title{Where to Search? Random Selection vs.~Gemini Agents for Choosing
-the Negatives of a Clandestine Grave Model}
+the Training Negatives of a Clandestine Grave Model}
 
 % author names and affiliations
 % use a multiple column layout for up to three different
@@ -366,7 +366,7 @@ the Negatives of a Clandestine Grave Model}
 %% ----------------------------------------------------------
 
 %% ---- classic IEEETrans one column per institution --------
-\IEEEauthorblockN{Sierra Wells, }
+\IEEEauthorblockN{Sierra Wells}
 \IEEEauthorblockA{
 Maestría en Ciencias de Información Geoespacial\\%%
 Centro de Investigación en Ciencias de Información Geoespacial
@@ -427,22 +427,23 @@ CDMX, Mexico
 % in the abstract
 \begin{abstract}
 A supervised model that predicts where clandestine graves are likely to
-be found needs negatives, places with no graves, but reliable absences
-of graves barely exist. Therefore, choosing which locations a model
+be found needs negatives, places with no graves, but reliable records of
+grave absence are scarce. Therefore, choosing which locations a model
 learns as having no grave is a methodological choice. I compare three
 ways of selecting negative locations (grave absences) for a random
 forest of Mexican municipalities trained on grave findings in 2024 and
 evaluated against findings in 2025. These three methods are 1) random
 selection from the municipalities with no finding, 2) a Gemini agent
 without tools that reads predictors of each municipality with no
-finding, and 3) and a Gemini agent that calls k-means clustering and an
+finding, and 3) a Gemini agent that calls k-means clustering and an
 exact optimization as tools. The agent without tools chose the safest
 negatives, none of which had a grave found during 2025, but produced the
 worst model, with a geographic ROC AUC of 0.745 against 0.814 for random
 selection of negatives. The agent with tools avoided the shortcut of
 choosing the safest negatives but did not beat random selection of
-negatives (0.809), because its tools reduced its choice to a lightly
-tilted random draw. Safe negatives are not the same as informative ones.
+negatives (0.809), because its tools reduced its choice to a random draw
+slightly weighted away from clusters with many positives. The safest
+negatives were not the most informative.
 \end{abstract}
 
 % keywords
@@ -480,7 +481,7 @@ Mexico \cite{datacivica2025}, and much of the search falls on
 \emph{colectivos de búsqueda}, collectives of relatives who look for
 their loved ones with their own hands and few resources
 \cite{silvan2019}. Statistical models trained on known grave findings
-can help narrow down where to look: they learn which characteristics are
+can help delimit search areas: they learn which characteristics are
 associated with the places where graves have been found and point to
 similar places where none have been found yet \cite{ruizreyes2025}.
 
@@ -506,15 +507,15 @@ Mexican municipalities a probability of clandestine grave detection
 While supervised models allow for testable performance and evaluation of
 predictor importance, their training data and test data must include a
 response variable that indicates both where graves \emph{are} located
-(i.e.~presence data or positive observations) and where they are
-\emph{not} (i.e.~absence data or negative observations). In the context
+(i.e., presence data or positive observations) and where they are
+\emph{not} (i.e., absence data or negative observations). In the context
 of searching for clandestine graves, positive observations (where graves
 \emph{do} exist) can be represented using the locations of graves that
 have already been found. However, reliable negatives (data indicating
-where graves do \emph{not} exist) are almost impossible to come by,
-since a search that ends with no finding may have missed remains by a
-matter of meters \cite{congram2010}, and most of the territory has never
-been searched at all.
+where graves do \emph{not} exist) are rarely available, since a search
+that ends with no finding may have missed remains by a matter of meters
+\cite{congram2010}, and most of the territory has never been searched at
+all.
 
 Researchers have responded to the difficulty of modeling grave absences
 in different ways. Congram used random points away from known graves
@@ -529,9 +530,9 @@ learning from positive and unlabeled (PU) data \cite{bekker2020}.
 Nonetheless, no study has compared how the choice of negatives changes
 the predictions of a grave model.
 
-In this paper, I address the issue of representing negative observations
-in models of clandestine grave locations using a new kind of
-decision-maker: a large language model (LLM) agent. Can an LLM agent,
+In this paper, I address the issue of representing negative training
+observations in models of clandestine grave locations using a new kind
+of decision-maker: a large language model (LLM) agent. Can an LLM agent,
 with or without tools, choose better negatives than chance? I train the
 same random forest on Mexican municipalities with three sets of
 negatives (a random draw, a choice by a Gemini agent without tools and a
@@ -596,30 +597,31 @@ Neighbors & average of six predictors over bordering municipalities & \cite{ineg
 \subsection{Three ways of choosing
 negatives}\label{three-ways-of-choosing-negatives}
 
-The three methods each choose 239 negatives from the same pool. Random
-selection draws them with a fixed seed and serves as the baseline for
-evaluating the agent-based methods. The two agents use the same Gemini
-model (gemini-3.8-flash, with a medium thinking level), as well as the
-same predictors and description of the tas. The agents differ only in
-what they see (municipal-level table vs.~summary statistics of
+The three methods each choose 239 training negatives from the same pool.
+Random selection draws them with a fixed seed and serves as the baseline
+for evaluating the agent-based methods. The two agents use the same
+Gemini model (gemini-3.8-flash, with a medium thinking level), as well
+as the same predictors and description of the task. The agents differ
+only in what they see (municipal-level table vs.~summary statistics of
 predictors) and whether or not they use tools.
 
 \subsection{Agent without tools}\label{agent-without-tools}
 
 The agent without tools reads two tables: the predictors for each of the
 239 positives and of the 2,230 pool municipalities. Names and INEGI
-codes are hidden, rows are shuffled and each pool municipality gets an
-anonymous id, so the model cannot recognize places or draw on news of
-graves found in 2025. The prompt is long (193,633 input tokens), and the
-data provided contains only public statistics aggregated by
-municipality, so it complies with the data privacy requirements of the
-Gemini API. The agent returns the ids of its 239 negatives and its
-criteria as JSON. With no tools, the agent cannot compute anything. It
-chooses by reading.
+codes are hidden, rows are shuffled and each pool municipality is
+assigned an anonymous identifier, so the model cannot recognize places
+or draw on news of graves found in 2025. The prompt contains 193,633
+input tokens, and the data provided contain only public statistics
+aggregated by municipality, so it complies with the data privacy
+requirements of the Gemini API. The agent returns the ids of its 239
+negatives and its criteria as JSON. Without tools, the agent cannot
+perform computations; its selection is based solely on reading the
+tables.
 
 \subsection{Agent with tools}\label{agent-with-tools}
 
-The agent with tools gets the same task and is provided summary
+The agent with tools receives the same task and is provided summary
 statistics of the positives and the pool (10th, 50th and 90th
 percentiles of each predictor) instead of the municipal-level table of
 predictors. Unlike the previous method, this agent can call three Python
@@ -654,15 +656,13 @@ specific places, to justify its choices and to make at most 12 calls.
 
 The first tool, \texttt{cluster\_municipalities}, splits every
 municipality (positives and pool) into \(K\) clusters with k-means
-\cite{macqueen1967}, one of the clustering techniques seen in the
-course. It uses all 19 predictors, with the skewed ones log-transformed
-and all of them standardized, 10 random starts and a fixed seed. For
-each cluster, it reports its size, its share of positives and the median
-of each predictor. Since the agent cannot see individual municipalities,
-k-means lets it work with groups of them instead: each municipality
-falls in exactly one group, and each group can be summed up by its share
-of positives and its median profile. It also runs in about a second, so
-the agent can try several values of \(K\).
+\cite{macqueen1967}. It uses all 19 predictors, with the skewed ones
+log-transformed and all of them standardized, 10 random starts and a
+fixed seed. For each cluster, it reports its size, its share of
+positives and the median of each predictor. Since the agent cannot see
+individual municipalities, k-means provides the agent with summaries of
+municipalities by cluster instead. The k-means clustering runs in about
+a second, allowing the agent to try several values of \(K\).
 
 The second tool, \texttt{optimize\_negatives}, decides how many
 negatives to take from each cluster. With \(N\) negatives, \(n_c\) of
@@ -672,63 +672,72 @@ positives in cluster \(c\), it maximizes \begin{align}
 \text{Diversity} &= -\textstyle\sum_c q_c \ln q_c \,/\, \ln K, \label{eq:diversity}\\
 J &= (1 - w)\,\text{Safety} + w\,\text{Diversity}, \label{eq:j}
 \end{align} where \(w\) is a weight between 0 and 1 that the agent
-chooses. Safety \eqref{eq:safety} rewards negatives from clusters with
-few positives. Diversity \eqref{eq:diversity} is meant to prevent the
-obvious shortcut of taking every negative from the safest cluster. It is
-the entropy of the cluster shares divided by its maximum, so it measures
-how \emph{evenly} the negatives are spread across clusters, not how
-representative they are of the pool: it is highest when every cluster
-contributes the same number of negatives, whatever its size. Each
-cluster's term in \(J\) is concave and independent of the others, so the
-best counts can be found exactly by adding negatives one at a time to
-the cluster that raises \(J\) the most. Unlike the local search methods
-seen in the course, such as simulated annealing, this optimization needs
-no search. Once the counts are set, the tool draws the municipalities at
-random within each cluster. The method is therefore stratified random
-sampling, with the number of negatives per stratum chosen by the
-optimization. The third tool, \texttt{submit\_negatives}, records the
-final selection and the agent's criteria.
+chooses. Safety \eqref{eq:safety} rewards choosing negatives from
+clusters with few positives. Diversity \eqref{eq:diversity}, meant to
+prevent the trivial solution of taking every negative from the safest
+cluster, is equal to the entropy of the cluster shares divided by its
+maximum. It therefore measures how evenly the negatives are spread
+across clusters, not how representative they are of the pool: diversity
+is highest when an equal number of negatives is selected from each of
+the \(K\) clusters. Each cluster's term in \(J\) is concave and
+independent of the others, so the optimal number of negatives to draw
+from each cluster can be found exactly by adding them one at a time
+where they raise \(J\) the most, without local search methods such as
+simulated annealing. Once the counts to draw from each cluster are set,
+the tool draws the municipalities at random within each cluster. This
+method therefore uses stratified random sampling, with the number of
+negatives per stratum (cluster) chosen by optimization. The third tool,
+\texttt{submit\_negatives}, records the final selection and the agent's
+criteria.
 
-The agent made 11 calls. It tried 4 clusterings (\(K\) = 6, 8, 10, 15)
-and 6 selections with \(w\) between 0.10 and 0.20, and submitted
-\(K = 10\) and \(w = 0.15\) (Safety 0.965, Diversity 0.778, 8 of 10
-clusters used). It justified the choice as a way to keep the forest from
-learning ``a trivial zero-violence baseline''. To check its \(K\), I
-computed the silhouette score \cite{rousseeuw1987} for every \(K\) from
-2 to 20. Its \(K = 10\) (0.158) is close to the best value for
-\(K \geq 6\) (0.161 at \(K = 11\)), but the silhouette is low at every
-\(K\), with a maximum of 0.303 at \(K = 2\). Municipalities form a
-continuum rather than natural groups, so here k-means splits them into
-strata rather than finding real clusters.
-
-Each agent's answer is saved with the request that produced it. When the
-notebook runs again, it replays the agent's tool calls and checks that
-every tool returns exactly the same result, so the negatives can be
-rebuilt without calling Gemini or needing an API key.
+The agent made 11 calls. It tried 4 values of \(K\) for clustering
+(\(K\) = 6, 8, 10, 15), as well as 6 possible values for \(w\), all
+between 0.10 and 0.20. Ultimately, it submitted \(K = 10\) and
+\(w = 0.15\) (Safety 0.965, Diversity 0.778, 8 of 10 clusters used). It
+justified the choice as a way to keep the forest from learning ``a
+trivial zero-violence baseline''. To assess the agent's choice of \(K\),
+I computed the silhouette score \cite{rousseeuw1987} for every \(K\)
+from 2 to 20. This score measures how much closer, on average, each
+point is to its own cluster than to the nearest other cluster and ranges
+from \(-1\) to 1, with higher scores indicating better-separated
+clusters. The silhouette score for \(K = 10\) (0.158) is close to the
+best value for \(K \geq 6\) (0.161 at \(K = 11\)), but the score is low
+at every \(K\), with a maximum of 0.303 at \(K = 2\). In other words,
+municipalities form a continuum rather than natural groups, so here
+k-means splits them into strata.
 
 \subsection{Random forest and
 evaluation}\label{random-forest-and-evaluation}
 
-Each set of negatives trains a random forest \cite{breiman2001} in
-scikit-learn \cite{pedregosa2011} with the same predictors and settings:
-500 trees, \(\sqrt{19} \approx 4\) predictors tried at each split and
-fully grown trees. I did not tune these settings with cross-validation,
-since the negatives are themselves a guess: a validation score would
-reward a forest for reproducing its method's choice, and the comparison
-needs the same settings for the three methods.
+Each set of selected negatives is used to train a random forest
+\cite{breiman2001} in scikit-learn \cite{pedregosa2011} with the same
+predictors and settings: 500 trees, \(\sqrt{19} \approx 4\) predictors
+tried at each split and fully grown trees. I did not tune these settings
+with cross-validation, since the negative labels are themselves
+uncertain: a validation score would reward a forest for reproducing its
+method's choice, and the comparison needs the same settings for the
+three methods.
 
 I evaluate each forest with the geographic ROC curve, adapted from
 Silván-Cárdenas et al.~\cite{silvan2024}: if one searched the top
 \(x\)\% of test municipalities by predicted probability, what share of
-the 2025 findings would one cover? The area under this curve (AUC) is
+the 2025 findings would one identify? The area under this curve (AUC) is
 0.5 for a model no better than chance and 1 for a perfect one. Each
-forest is scored on two test sets: its own (1,991 municipalities, the
-way each method would actually be used) and a shared one (the 1,578 pool
-municipalities that no method chose as negatives, with 90 findings in
-2025), where differences can only come from the models. To know whether
-a difference is larger than chance, I repeated random selection with 30
-other seeds. Last, I measure how safe each method's negatives are: the
-share of them where a grave was found in 2025.
+forest is scored on two test sets: its own test set (with 1,991
+observations representing the non-positive municipalities \emph{not}
+selected as negative by each method) and a shared test set (the 1,578
+pool municipalities that no method chose as negatives, among which there
+were 90 findings in 2025). While evaluating the models using each
+method's test set reflects how each method of negative selection would
+actually be applied, the shared test set allows for a more accurate
+comparative evaluation of the models using the same data. To establish
+whether a difference in AUC between methods is larger than chance, I
+repeated random selection of negatives with 30 other seeds. Lastly, for
+each method, I measure the share of selected training negatives in which
+a grave was found in 2025. This measure indicates the ``safety'' of the
+training negatives chosen by each method. In this paper, I refer to
+selected training negatives in which a grave was found the following
+year as false negatives.
 
 \section{Results}\label{results}
 
@@ -748,68 +757,78 @@ Whole pool (reference) & 110 (4.9\%) & -- & -- \\
 \end{tabular}
 \end{table}
 
-Table \ref{tab:results} summarizes the results. The three methods differ
-in two ways that do not go together: how safe their negatives are and
-how well their forests rank the test municipalities.
+The three methods were each evaluated by 1) the safety of the
+municipalities selected as training negatives and 2) performance of the
+random forest trained on these selected negatives. Table
+\ref{tab:results} summarizes the results of both.
 
-\subsection{The safest negatives make the worst
-forest}\label{the-safest-negatives-make-the-worst-forest}
+\subsection{Safety of the negatives and model
+performance}\label{safety-of-the-negatives-and-model-performance}
 
 None of the 239 negatives chosen by the agent without tools had a grave
-found in 2025, against 11 (4.6\%) for random selection and 4.9\% in the
-whole pool. On that measure, it chose best. Its forest, however, ranks
-the test municipalities worst: a geographic ROC AUC of 0.734 on its own
-test set and 0.745 on the shared one, against about 0.81 for the other
-two methods (Fig. \ref{fig:groc}).
+found in 2025. In other words, this method did not select any false
+negatives for training. In comparison, 4.9\% of all pool municipalities
+and 11 (4.6\%) of those chosen as training negatives by random selection
+had a grave finding in 2025. Therefore, according to this measure, the
+agent without tools chose the best training negatives. Its forest,
+however, performs worst of the three methods: a geographic ROC AUC of
+0.734 on its own test set and 0.745 on the shared one, against about
+0.81 for the other two methods (Fig. \ref{fig:groc}).
 
-The reason is in what it chose. In its own words, it picked
-municipalities with no graves ever, in the municipality or its
-neighbors, and then those with no homicides, disappearances or seizures.
-229 of its 239 negatives come from a single cluster, the one with the
-fewest positives (0.1\%), and none from the 5 clusters with at least
-10\% positives (Table \ref{tab:clusters}). Its negatives are also small:
-their median population is 2,182, against 11,680 in the pool. Against
-negatives like these, almost any sign of violence means ``grave''. The
-forest gives 58\% of its test municipalities a probability of 0.9 or
-more (30\% get exactly 1), so it cannot tell them apart.
+The reason behind the poor performance of the forest trained on
+negatives selected by the agent without tools lies in the lack of
+diversity in the municipalities it chose. In the agent's own words, it
+picked municipalities with no graves ever, neither in the municipality
+itself nor in its neighbors, and then prioritized those with no
+homicides, disappearances or drug seizures. Of its 239 negatives, 229
+come from a single cluster, the one with the fewest positives (0.1\%),
+and none from the 5 clusters with at least 10\% positives (Table
+\ref{tab:clusters}). The training negatives it selected are also
+disproportionately small municipalities: their median population is
+2,182, against 11,680 in the pool. Trained against these negatives, the
+forest associates almost any sign of violence with the presence of
+graves. The forest gives 58\% of its test municipalities a probability
+of 0.9 or more (30\% get exactly 1), and therefore does not discriminate
+among them.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{../input/1_model_fosas_groc_shared_test_set} \caption{Geographic ROC curves on the shared test set (1,578 municipalities, 90 of them with a grave found in 2025).}\label{fig:groc}
 \end{figure}
 
-\subsection{Tools prevent the shortcut but do not beat
-chance}\label{tools-prevent-the-shortcut-but-do-not-beat-chance}
+\subsection{Agent with tools vs.~random
+selection}\label{agent-with-tools-vs.-random-selection}
 
-The agent with tools avoided that mistake, and its forest ranks the test
-municipalities about as well as the random one. On its own test set, its
-AUC is the highest of the three (0.825 against 0.815), but on the shared
-test set it is slightly lower (0.809 against 0.814). Neither difference
-is meaningful: across 30 other seeds, random selection alone gives an
-AUC between 0.799 and 0.823 on its own test set. Its negatives are not
-much safer than random ones either: 10 of them (4.2\%) had a grave found
-in 2025, within the range of random selection (2.5\% to 7.5\%).
+The agent with tools avoided the mistake of only choosing homogenous
+municipalities with no sign of violence, but its random forest performs
+about as well as the one trained on randomly selected negatives. On its
+own test set, the forest trained on negatives chosen by the agent with
+tools has the highest AUC of the three (0.825 vs.~0.815 for random
+selection), but on the shared test set it is slightly lower than the
+model trained on random negatives (0.809 vs.~0.814). Neither difference
+exceeds the variation observed across random seeds: across 30 other
+seeds, forests trained on randomly selected negatives give an AUC
+between 0.799 and 0.823 on their own test set. The negatives selected by
+the agent with tools were not substantially safer than those selected at
+random either: 10 of them (4.2\%) had a grave found in 2025, within the
+range of random selection (2.5\% to 7.5\%).
 
-\subsection{Why the agent with tools looks like random
-selection}\label{why-the-agent-with-tools-looks-like-random-selection}
+\subsection{Similarity between the agent with tools and random
+selection}\label{similarity-between-the-agent-with-tools-and-random-selection}
 
-Table \ref{tab:clusters} counts each method's negatives in the clusters
-of the agent's submitted clustering. The \emph{proportional} column is
-the number each cluster would get if the 239 negatives were split in
-proportion to its pool municipalities, which is what random selection
-gives on average, and random selection stays close to it. The agent with
-tools took 20 negatives instead of 69 from the clusters with at least
-10\% positives, and gave more to two small clusters with few positives.
-In total, 59 of its negatives (24.7\%) moved to a different cluster than
-a proportional split would put them in.\footnote{Every method chooses
-  239 negatives, so each negative taken out of one cluster goes into
-  another and counts twice in the sum of absolute differences from the
-  proportional column: once where it left and once where it arrived.
-  That sum is 118 for the agent with tools, so 59 negatives changed
-  cluster. For comparison, it is 26 for random selection and 314 for the
-  agent without tools.} The other 180 (75.3\%) fall in the same clusters
-a random draw would put them in, and within each cluster the tool draws
-them at random. Its selection is, in effect, a random draw with a tilt
-away from the clusters with many positives.
+Table \ref{tab:clusters} shows the distribution of each method's
+selected negatives within the clusters identified by the agent with
+tools. The \emph{proportional} column represents the number of
+municipalities that would be chosen from a given cluster if the 239
+selected negatives were split proportionally according to the size of
+each cluster. The municipalities chosen by the first method, random
+selection of training negatives, roughly follow a proportional
+distribution between clusters. Of the municipalities selected as
+negatives by the agent with tools, 75.3\% come from the same clusters a
+random draw would select from, and within each cluster the tool draws
+municipalities at random. The selection of the agent with tools is,
+therefore, a random draw tilted away from the clusters with many
+positives, with the tilt determined by the \(w\) value the agent
+selects.
 
 \begin{table}[t]
 \caption{Negatives per cluster of the agent's clustering ($K = 10$)}\label{tab:clusters}
@@ -836,87 +855,107 @@ $<$10\% positives &  & 170 & 174 & 239 & 219\\
 Sum of $|$difference$|$ &  & 0 & 26 & 314 & 118\\
 \bottomrule
 \end{tabular}
-\par\vspace{2pt}\parbox{\columnwidth}{\scriptsize Only the agent with tools chose its negatives with these clusters; the other methods' negatives are counted in them afterwards. Prop.: proportional to each cluster's pool municipalities. Share pos.: share of positives in 2024.}
+\par\vspace{2pt}\parbox{\columnwidth}{\scriptsize Only the agent with tools chose its negatives with these clusters; the other methods' negatives are counted in them afterwards. Prop.: proportional to each cluster's pool municipalities. Share pos.: share of positives in 2024. Sum of $|$difference$|$: sum, across clusters, of the absolute difference between the number of negatives a method chose from a cluster and the number a proportional split would take from it.}
 \end{table}
 
-The forests reflect this. On the shared test set, the probabilities of
-the agent with tools' forest correlate with those of the random forest
-at \(r = 0.95\). Its probabilities are a little higher on average (by
-0.04), but the order of the municipalities barely changes, and the AUC
-only depends on that order. The forest of the agent without tools agrees
-much less with either (\(r = 0.64\) with random selection and 0.63 with
-the agent with tools).
+The forests reflect this similarity in negatives chosen between the
+agent with tools and random selection. On the shared test set, the
+probabilities of the agent with tools' forest correlate with those of
+the random forest at \(r = 0.95\). The probabilities assigned by the
+forest trained on negatives selected by the agent with tools are
+slightly higher on average than those of the forest trained on randomly
+selected negatives (by a difference of 0.04). However, the order of
+municipalities ranked by probability changes little between the two
+models, and the AUC only depends on that order. The forest of the agent
+without tools is considerably less correlated with the other two models
+(\(r = 0.64\) with random selection and 0.63 with the agent with tools).
 
 \section{Discussion}\label{discussion}
 
-The agent with tools did what it was asked. It explored several values
-of \(K\) and \(w\), compared their safety and diversity, justified its
-choice and, unlike the agent without tools, avoided taking every
-negative from the safest corner of the data. The agent without tools did
-what an LLM does best: it produced a plausible answer, and that answer
-was the shortcut. The tools are what kept the second agent from
-repeating it.
+The agent with tools effectively completed the task it was assigned. It
+explored several values of \(K\) and \(w\), compared their safety and
+diversity, justified its choice and, unlike the agent without tools,
+avoided taking every negative from the cluster with the fewest
+positives. The agent without tools, in contrast, selected negatives by
+an intuitive but uninformative rule, choosing only municipalities with
+no recorded violence. The tools prevented the agent with tools from
+taking the same shortcut.
 
-The agent with tools failed, however, to find negatives that were safer
-or more informative than chance, and the design of its tools explains
-why. The only decision the tools let it make about the negatives,
-besides \(K\) and \(w\), was how many to take from each cluster. It
-chose a weight that kept them spread across 8 clusters, so its
-allocation departed from a proportional split by only 59 negatives, and
-everything inside each cluster was left to chance. Its tools also gave
-it no information that the forest did not already have: the clusters are
-built from the same 2024 predictors. Clusters with few positives in 2024
-still hold municipalities where graves are found in 2025, so the tilt
-away from them made the negatives barely safer (4.2\% against 4.9\% in
-the pool).
+The agent with tools failed, however, to select negatives that were
+safer or more informative than those selected randomly, which can be
+attributed to the design of its tools. Besides choosing \(K\) and \(w\),
+the tools only allow the agent to decide how many municipalities to take
+from each cluster. The agent chose a weight that distributed selected
+negatives among 8 different clusters, and the selection of specific
+municipalities within each cluster was performed randomly. The negatives
+selected by the agent with tools, characterized by a tilt away from
+clusters with many positives, were only marginally safer than the pool
+at large: 4.2\% of municipalities selected by the agent with tools
+vs.~4.9\% of all municipalities in the pool had a grave found in 2025.
 
-A safer set of negatives would not necessarily have helped. Elkan and
-Noto show that a classifier trained to separate known positives from
+As seen in the performance of the model trained on negatives selected by
+the agent without tools, minimizing the likelihood of selecting a false
+negative does not necessarily produce a better model. Elkan and Noto
+show that a classifier trained to separate known positives from
 unlabeled examples ranks examples in the same order as one trained on
 the true labels, as long as the known positives are a random sample of
 all positives \cite{elkan2008}. A geographic ROC AUC only measures that
-order, so a few hidden positives among the negatives (4.6\% for random
-selection) cost little. Pushing the negatives away from the positives,
-on the other hand, removes the municipalities that look like positives
-but are not, which are the most informative ones. Safety and
-informativeness pull in opposite directions.
+order, so a few true positives among observations selected as negatives
+(4.6\% for random selection) have little effect on the AUC. Selecting
+only the ``safest'' negatives, on the other hand, excludes true
+negatives that resemble true positives in their predictors, which are
+the most informative training observations. Therefore, safety and
+informativeness can be at odds.
 
-For the problem of modeling negatives in grave models, this suggests
-that what random negatives offer is not safety but representativeness.
-Since the test set is the rest of the pool, random negatives are a
-miniature of the municipalities the forest will be asked to rank, and
-the forest learns the contrast it actually needs. Random selection from
-the pool is thus a hard baseline to beat, and any comparison of methods
-for choosing negatives needs the distribution of random selection across
-seeds, not a single draw.
+In the context of modeling negatives in grave models, these findings
+suggest that random negatives offer representativeness but not safety
+(minimized possibility of selecting a false negative). Since the test
+set consists of the remaining municipalities not selected as negatives
+from the pool, randomly selected training negatives are essentially a
+sample of the municipalities the forest will be asked to rank, and the
+forest is therefore trained on a contrast similar to the one it is later
+asked to make. It is thus difficult to develop a method of selecting
+training negatives that outperforms random selection from the pool, and
+any comparison of methods for choosing negatives must include the
+distribution of random selection across seeds, rather than a single
+draw.
 
-These results have limits. They do not show that an agent with tools
-cannot beat random selection, only that it did not with the tools and
-instructions I gave it: a tool that chose individual municipalities, or
-a different objective, could behave differently. The evaluation also
-uses a single test year. Most importantly, the model learns and predicts
-where graves are \emph{found}, not where they \emph{exist}. A finding
-depends on someone searching (families, collectives, prosecutors) and on
-the finding being reported. Known findings are therefore not a random
-sample of all graves, which breaks the assumption behind Elkan and
-Noto's result and means that a low probability does not mean there are
-no graves.
+These results have important limitations. First, they are specific to
+the tools and instructions used here and do not rule out that a
+tool-using agent could outperform random selection of negatives, for
+example with a tool that selects individual municipalities or optimizes
+a different objective. Second, the evaluation uses a single test year.
+Most importantly, the model learns and predicts where graves are
+\emph{found}, not where they \emph{exist}. The inclusion of a grave
+location as a positive observation depends on two conditions: 1) a
+search of the area and 2) the report of the finding. Known findings are
+therefore not a random sample of all graves, which violates the
+assumption behind Elkan and Noto's result and indicates that a low
+probability from the model for a given area does not necessarily imply
+the absence of graves.
 
 \section{Conclusion}\label{conclusion}
 
-Giving an LLM agent tools changed what it did with the negatives of a
-grave model, but not how well the model ranked municipalities. Without
-tools, the agent chose the negatives that looked safest and produced the
-worst forest. With k-means and an exact optimization, it avoided that
-mistake, and its choice became, in effect, a lightly tilted random draw
-that performed like one. In this setting, the agent's value was in
-avoiding a harmful choice, not in finding a better one.
+Giving an LLM agent tools changed how it selected the negatives of a
+grave model, but not how well the resulting model ranked municipalities.
+Without tools, the agent chose the negatives that appeared safest
+(lowest probability of a grave), which in turn produced the worst
+forest. With k-means clustering and an exact optimization, the agent
+avoided this mistake, and its selection of negatives became, in effect,
+a random draw slightly weighted away from clusters with many positives
+that performed like random selection. In this setting, the value of the
+agent with tools was in avoiding the selection of homogenous training
+negatives, rather than in finding a selection that performs better than
+random choice.
 
-For grave models, the question remains open. If neither expert-looking
-judgment nor optimization over the same predictors beats chance, what
-information about where graves are \emph{not} would? The colectivos that
-search every day hold some of that knowledge, and the next step is to
-test whether it can do what the agent could not.
+For supervised grave models, the question of how to represent absence
+remains open. If neither judgment based on intuitive criteria nor
+optimization over the same predictors beats chance, what information
+about potential grave absences would outperform this baseline? Answering
+this question could require modeling not only where graves are found but
+where other search efforts have been conducted, so that a municipality
+without findings can be distinguished from a municipality where no
+searches have been carried out.
 
 \section*{Code Availability and Use of
 AI}\label{code-availability-and-use-of-ai}
@@ -925,9 +964,9 @@ AI}\label{code-availability-and-use-of-ai}
 The code, data and saved agent answers are at
 \url{https://github.com/sierrawells/fundamentals-ai-final-project};
 running \texttt{make} reproduces every result without an API key. Both
-agents used gemini-3.8-flash (answers saved on December 8 2026). I used
+agents used gemini-3.8-flash (answers saved on December 8, 2026). I used
 Claude (Anthropic), through Claude Code, to help write and debug the
-code and to draft and edit this article. The research question, the
+code and to structure and edit this article. The research question, the
 design, the methodological decisions and the final review are mine, and
 I am responsible for everything stated here.
 

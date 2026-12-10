@@ -1,0 +1,5 @@
+method,n_negatives,n_with_finding_2025,share_with_finding_2025
+random,239,11,0.046
+agent_no_tools,239,0,0.0
+agent_with_tools,239,10,0.042
+pool (reference),2230,110,0.049
